@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { LanguageProvider } from "@/components/Language";
+import { LanguageProvider } from "./Language";
 
 export const metadata: Metadata = {
   title: "André Alvarado | Technology · Data · Engineering",

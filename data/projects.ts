@@ -52,10 +52,10 @@ const portfolioLinks = {
     "https://www.credly.com/badges/125e2056-6c7e-42e6-a82a-72b857d67107/public_url",
 
   kodigoCertificate: "/certificates/kodigo diploma.pdf",
-  telusCertificate: "/certificates/telus conversations.pdf",
+  telusCertificate: "/certificates/telus conversation.pdf",
 
   // Attendance System
-  attendanceExcel: "/projects/attendance/attendance system.xlsm",
+  attendanceExcel: "/projects/attendance/project.xlsm",
   attendancePreview: "/projects/attendance/preview.png",
 };
 export type Project = {
@@ -151,31 +151,31 @@ export const projects: Project[] = [
         title: "Banco Agrícola ATM Distribution",
         description: "Geographic distribution of Banco Agrícola ATMs in El Salvador.",
         type: "image",
-        url: "/projects/hotspots/ATM_BancoAgrícola_SV.png",
+        url: "/projects/hotposts/ATM_BancoAgrícola_SV.png",
       },
       {
         title: "FEDECRÉDITO ATM Distribution",
         description: "Geographic distribution of FEDECRÉDITO ATMs.",
         type: "image",
-        url: "/projects/hotspots/atm_fedecredito_sv.png",
+        url: "/projects/hotposts/atm_fedecredito_sv.png",
       },
       {
         title: "Final Clustering Results",
         description: "Geographic clusters identified through the analysis.",
         type: "image",
-        url: "/projects/hotspots/final-clusters.png",
+        url: "/projects/hotposts/final-clusters.png",
       },
       {
         title: "Population Analysis",
         description: "Exploratory analysis of population characteristics.",
         type: "image",
-        url: "/projects/hotspots/population-analysis.png",
+        url: "/projects/hotposts/population-analysis.png",
       },
       {
         title: "Variable Correlation",
         description: "Relationships between the variables used in the analysis.",
         type: "image",
-        url: "/projects/hotspots/variable-corelation.png",
+        url: "/projects/hotposts/variable-corelation.png",
       },
     ],
   },

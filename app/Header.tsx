@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LanguageSwitch, useLang } from "./Language";
-import { SafeImage } from "./SafeImage";
 
-/* Imágenes del menú: public/images/menu-<sección>.jpg */
 const sections = [
   { id: "about", en: "About", es: "Sobre mí", mark: "AA", noteEn: "A way of thinking", noteEs: "Una forma de pensar" },
   { id: "learning", en: "Learning", es: "Formación", mark: "✳", noteEn: "Where I keep learning", noteEs: "Donde sigo aprendiendo" },
@@ -58,7 +56,6 @@ export function Header({ home = false }: { home?: boolean }) {
               <div className="nav-preview" aria-hidden="true">
                 <div className="nav-preview-image">
                   <span>{s.mark}</span>
-                  <SafeImage src={`/images/menu-${s.id}.jpg`} alt="" />
                 </div>
                 <p>{t(s.noteEn, s.noteEs)}</p>
               </div>
@@ -88,7 +85,6 @@ export function Header({ home = false }: { home?: boolean }) {
             <a onClick={() => setMenu(false)} href={`${prefix}#${s.id}`} key={s.id}>
               <span className="mobile-thumb">
                 {s.mark}
-                <SafeImage src={`/images/menu-${s.id}.jpg`} alt="" />
               </span>
               {t(s.en, s.es)}
             </a>
