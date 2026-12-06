@@ -23,21 +23,6 @@ import {
 import { projects } from "@/data/projects";
 import { ScrollEffects } from "./Effects";
 
-const orbitParallaxProperties = [
-  "--orbit-one-x",
-  "--orbit-one-y",
-  "--orbit-two-x",
-  "--orbit-two-y",
-  "--orbit-three-x",
-  "--orbit-three-y",
-];
-
-function resetHeroParallax(element: HTMLDivElement) {
-  orbitParallaxProperties.forEach((property) => {
-    element.style.setProperty(property, "0px");
-  });
-}
-
 const categories = [
   "All",
   "Machine Learning",
@@ -286,32 +271,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div
-          className="hero-art"
-          data-reveal="hero-art"
-          onPointerMove={(event) => {
-            if (
-              event.pointerType === "touch" ||
-              window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ) {
-              resetHeroParallax(event.currentTarget);
-              return;
-            }
-
-            const bounds = event.currentTarget.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            event.currentTarget.style.setProperty("--orbit-one-x", `${x * 8}px`);
-            event.currentTarget.style.setProperty("--orbit-one-y", `${y * 6}px`);
-            event.currentTarget.style.setProperty("--orbit-two-x", `${x * -12}px`);
-            event.currentTarget.style.setProperty("--orbit-two-y", `${y * -9}px`);
-            event.currentTarget.style.setProperty("--orbit-three-x", `${x * 16}px`);
-            event.currentTarget.style.setProperty("--orbit-three-y", `${y * 12}px`);
-          }}
-          onPointerLeave={(event) => {
-            resetHeroParallax(event.currentTarget);
-          }}
-        >
+        <div className="hero-art" data-reveal="hero-art">
           <div className="orbit orbit-one" />
           <div className="orbit orbit-two" />
           <div className="orbit orbit-three" />

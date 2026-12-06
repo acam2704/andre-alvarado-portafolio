@@ -14,7 +14,8 @@ export function ScrollEffects() {
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.setAttribute("data-visible", "");
-            io.unobserve(e.target);
+          } else {
+            e.target.removeAttribute("data-visible");
           }
         }),
       { rootMargin: "0px 0px -8% 0px" }
