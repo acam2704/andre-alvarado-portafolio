@@ -22,6 +22,7 @@ import {
 
 import { projects } from "@/data/projects";
 import { ScrollEffects } from "./Effects";
+import MusicSection from "./MusicSection";
 
 const categories = [
   "All",
@@ -115,6 +116,7 @@ export default function Home() {
 
   const nav = [
     ["About", "about"],
+    ["Music", "music"],
     ["Learning", "learning"],
     ["Community", "community"],
     ["Insights", "insights"],
@@ -413,6 +415,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <MusicSection />
 
       {/* PROJECTS */}
 
