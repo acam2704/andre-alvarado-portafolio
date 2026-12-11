@@ -766,7 +766,7 @@ export default function Home() {
                       src={preview}
                       alt={`${p.title} project preview`}
                       fill
-                      sizes="(max-width: 650px) 100vw, 50vw"
+                      sizes="(max-width: 520px) 100vw, (max-width: 850px) 50vw, (max-width: 1100px) 33vw, 25vw"
                       className="project-preview-image"
                     />
                     <span className="project-num">

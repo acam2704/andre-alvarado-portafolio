@@ -310,6 +310,24 @@
 .project-grid .project-card:nth-child(3){--d:.16s}
 .project-grid .project-card:nth-child(4){--d:.24s}
 
+/* Tarjetas de proyectos compactas */
+.project-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+.project-card .project-visual{height:148px}
+.project-card .project-info{padding:15px 16px 17px}
+.project-card .project-info h3{font-size:17px;margin:8px 0 4px}
+.project-card .project-info p{font-size:12px;margin-bottom:10px}
+.project-card .project-top{font-size:8px}
+.project-card .project-top svg{width:14px;height:14px}
+.project-card .tag-row{gap:5px}
+.project-card .tag-row span{padding:3px 7px;font-size:8.5px}
+.project-card .project-num{top:12px;left:14px}
+.project-card .visual-type{right:14px;bottom:10px}
+.project-card .visual-mark{width:84px;height:84px}
+.project-card .visual-mark span{font-size:28px}
+@media(max-width:1100px){.project-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){.project-grid{grid-template-columns:repeat(2,1fr);gap:14px}.project-card .project-visual{height:170px}}
+@media(max-width:520px){.project-grid{grid-template-columns:1fr}.project-card .project-visual{height:200px}}
+
 a,button{transition:color .28s ease,background-color .28s ease,border-color .28s ease,box-shadow .28s ease,opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1),filter .3s ease}
 a:not(.project-card):hover,button:not(:disabled):hover{opacity:.86}
 a:not(.project-card):active,button:not(:disabled):active{opacity:.72}
