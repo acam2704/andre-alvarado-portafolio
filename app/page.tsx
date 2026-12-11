@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -18,11 +19,17 @@ import {
   Users,
   ChevronRight,
   ExternalLink,
+  Database,
+  Globe,
+  Wrench,
+  Award,
+  MapPin,
 } from "lucide-react";
 
 import { projects } from "@/data/projects";
 import { ScrollEffects } from "./Effects";
 import MusicSection from "./MusicSection";
+import { SafeImage } from "./SafeImage";
 
 const categories = [
   "All",
@@ -40,13 +47,264 @@ const projectCovers: Record<string, string> = {
   "expo-tech": "/projects/covers/expo-tech.svg",
 };
 
+type LearningPhoto = { src: string | null; alt: string; featured?: boolean };
+
+type LearningItem = {
+  id: string;
+  kind: "bar" | "point";
+  axisPosition: number;
+  axisWidth?: number;
+  lane: number;
+  date?: string;
+  startDate?: string;
+  endDate?: string;
+  period: string;
+  duration?: number;
+  title: string;
+  organization: string;
+  location: string;
+  subtitle: string;
+  description: string;
+  diploma?: string;
+  motto?: string;
+  values: string[];
+  highlights: string[];
+  subjects?: string[];
+  certificates?: string[];
+  callsToAction?: { title: string; text: string }[];
+  mission?: string;
+  vision?: string;
+  objective?: string;
+  website?: string;
+  mapQuery?: string;
+  photos: LearningPhoto[];
+};
+
+const learningTimeline: LearningItem[] = [
+  {
+    id: "coar",
+    kind: "bar",
+    axisPosition: 0,
+    axisWidth: 66.7,
+    lane: 1,
+    startDate: "JAN 2024",
+    endDate: "DEC 2025",
+    period: "JAN 2024 — DEC 2025",
+    duration: 67,
+    title: "Comunidad Oscar Arnulfo Romero (COAR)",
+    organization: "Complejo Educativo Católico Monseñor Oscar Arnulfo Romero (C.E.C)",
+    location: "Zaragoza, La Libertad Este, El Salvador",
+    subtitle: "Título de Bachillerato",
+    description:
+      "Formación integral que fortaleció mi disciplina académica, espiritualidad y compromiso con la transformación de mi entorno.",
+    motto: "Educación que evangeliza, humaniza y libera",
+    values: ["Fraternidad", "Solidaridad", "Disciplina", "Amor", "Respeto", "Fe"],
+    highlights: ["Líder", "Empático", "Crítico", "Cooperador", "Cómplice", "Íntegro", "Solidario", "Dialogador"],
+    subjects: ["Lenguaje y Literatura", "Matemática", "Ciencias Naturales", "Estudios Sociales y Cívica", "Idioma Extranjero", "Informática", "Orientación para la Vida", "Moral, Urbanidad y Cívica", "Seminarios", "Curso de Habilitación Laboral"],
+    mission: "Ser una institución católica que prepara la vida con una atención integral a niños, niñas y adolescentes en riesgo social en un ambiente de familia, para que sean hombres y mujeres con valores cristianos que contribuyan a transformar su entorno familiar y construir una sociedad más humana.",
+    vision: "Brindar una atención integral a niños, niñas y adolescentes en riesgo social protegiendo su dignidad como personas capaces de vivir en comunidad, fomentando la fe, los valores evangélicos, la convivencia fraterna y una cultura de paz.",
+    objective: "Promover la defensa y garantía de los derechos de niñas, niños, adolescentes y jóvenes, coordinando esfuerzos con otras instancias y brindando una atención integral para proteger su dignidad y fomentar los valores cristianos de caridad, justicia y fe.",
+    website: "https://arzobispadosansalvador.org/sobre-nosotros/curia/vicaria-episcopal-promocion-humana/coar/",
+    mapQuery: "Complejo Educativo Católico Monseñor Oscar Arnulfo Romero Zaragoza La Libertad El Salvador",
+    photos: [
+      { src: "/places/coar/profesores cantando.jpg", alt: "Profesores cantando en un evento institucional" },
+      { src: "/places/coar/mesas para cena en cancha de futbol.jpg", alt: "Mesa comunitaria preparada en la cancha" },
+      { src: "/places/coar/evento institucional.jpg", alt: "Evento institucional en el CEC" },
+      { src: null, alt: "Espacio reservado para una foto grupal" },
+    ],
+  },
+  {
+    id: "superate",
+    kind: "bar",
+    axisPosition: 0,
+    axisWidth: 100,
+    lane: 0,
+    startDate: "JAN 2024",
+    endDate: "DEC 2026",
+    period: "JAN 2024 — DEC 2026",
+    duration: 100,
+    title: "Centro ¡Supérate! Fundación Frech",
+    organization: "Programa empresarial ¡Supérate!",
+    location: "Antiguo Cuscatlán, La Libertad, El Salvador",
+    subtitle: "Inglés · Informática · Valores",
+    description:
+      "Diplomado de tres años enfocado en excelencia académica, inglés, informática y desarrollo personal a través de trabajo colaborativo y proyectos.",
+    diploma: "Diplomado de 3 años de estudio en inglés, informática y valores",
+    motto: "Transformando vidas vía educación",
+    certificates: ["Microsoft Office Specialist: Excel Expert", "Microsoft Office Specialist: Excel Associate", "TOEIC"],
+    callsToAction: [
+      { title: "Walk the Extra Mile", text: "Hacer más de lo esperado y asumir cada desafío con iniciativa y excelencia." },
+      { title: "Raise the Bar", text: "Elevar constantemente el nivel personal y colectivo para crecer con propósito." },
+      { title: "Giving Back", text: "Retribuir conocimientos y oportunidades a la comunidad mediante servicio y colaboración." },
+    ],
+    values: ["Integridad", "Solidaridad", "Superación", "Excelencia", "Liderazgo"],
+    highlights: ["Escuchador activo", "Líder", "Solidario", "Paciente", "Íntegro", "Tolerante", "Resolución de conflictos", "Proactivo", "Iniciativo", "Comunicación efectiva", "Empático"],
+    mission: "Ser un programa de excelencia académica que contribuya a elevar el nivel educativo de la juventud centroamericana y brindarles nuevas y mejores oportunidades de vida mediante una capacitación de alta calidad en inglés, informática y valores.",
+    vision: "Desarrollar jóvenes con potencial y deseo de superación personal para que, mediante una formación integral, puedan optar a mejores oportunidades de formación profesional y trabajo, mejorando su calidad de vida y entorno.",
+    website: "https://superate.org",
+    mapQuery: "Supérate Fundación Frech Antiguo Cuscatlán Calle Circunvalación El Salvador",
+    photos: [
+      { src: "/places/superate frech/Foto Promocion 2024.jpg", alt: "Promoción de 2024", featured: true },
+      { src: "/places/superate frech/Foto Grupo Expo Logros.jpg", alt: "Estudiantes en Expo Logros" },
+      { src: "/places/superate frech/Foto con amigos día San Valentín.jpg", alt: "Actividad grupal con amigos" },
+      { src: null, alt: "Espacio reservado para una foto dinámica" },
+    ],
+  },
+  {
+    id: "kodigo",
+    kind: "bar",
+    axisPosition: 80.6,
+    axisWidth: 13.9,
+    lane: 1,
+    startDate: "JUN 2026",
+    endDate: "OCT 2026",
+    period: "JUN — OCT 2026",
+    duration: 14,
+    title: "Kódigo Academy",
+    organization: "Academia de Tecnología Creativa",
+    location: "Virtual",
+    subtitle: "Python Analyst",
+    description:
+      "Formación práctica orientada al análisis de datos, programación en Python y construcción de soluciones de inteligencia artificial.",
+    diploma: "Python & AI Basics",
+    motto: "Academia de Tecnología Creativa",
+    certificates: [],
+    values: [],
+    highlights: ["Analista de datos", "Programador lógico en Python", "Manipulación ética de datos", "Análisis estadístico y exploratorio", "Modelos de Machine Learning", "Visualizaciones e informes ejecutivos"],
+    mission: "Información institucional no publicada.",
+    vision: "Información institucional no publicada.",
+    website: "https://kodigo.org",
+    photos: [],
+  },
+  {
+    id: "hackathon",
+    kind: "point",
+    axisPosition: 29.2,
+    lane: 3,
+    date: "NOV 2024",
+    period: "NOV 2024",
+    title: "Hackathon",
+    organization: "Centro ¡Supérate! Fundación Frech",
+    location: "El Salvador",
+    subtitle: "Experiencia tecnológica",
+    description: "Participación en una Hackathon realizada en noviembre de 2024 como parte de las experiencias más importantes de la formación en ¡Supérate!",
+    values: ["Trabajo colaborativo", "Iniciativa", "Resolución de problemas"],
+    highlights: ["Trabajo en equipo", "Innovación", "Tecnología", "Desarrollo creativo"],
+    photos: [{ src: null, alt: "Espacio reservado para fotos del Hackathon 2024" }],
+  },
+  {
+    id: "expo-logros",
+    kind: "point",
+    axisPosition: 56.9,
+    lane: 2,
+    date: "SEP 2025",
+    period: "SEP 2025",
+    title: "Expo de Logros",
+    organization: "Centro ¡Supérate! Fundación Frech",
+    location: "El Salvador",
+    subtitle: "Presentación de logros y proyectos",
+    description: "Participación en la Expo de Logros de septiembre de 2025, compartiendo proyectos y avances adquiridos durante la formación.",
+    values: ["Excelencia", "Comunicación", "Liderazgo"],
+    highlights: ["Presentación", "Proyectos", "Trabajo académico", "Comunicación efectiva"],
+    photos: [{ src: "/places/superate frech/Foto Grupo Expo Logros.jpg", alt: "Estudiantes en la Expo de Logros", featured: true }],
+  },
+  {
+    id: "expo-tech",
+    kind: "point",
+    axisPosition: 84.7,
+    lane: 3,
+    date: "JUL 2026",
+    period: "JUL 2026",
+    title: "EXPO TECH",
+    organization: "Centro ¡Supérate! Fundación Frech",
+    location: "El Salvador",
+    subtitle: "Experiencia tecnológica",
+    description: "Participación en EXPO TECH en julio de 2026, presentando soluciones y proyectos tecnológicos desarrollados durante el programa.",
+    values: ["Innovación", "Excelencia", "Superación"],
+    highlights: ["Tecnología", "Demostración", "Presentación", "Trabajo colaborativo"],
+    photos: [{ src: null, alt: "Espacio reservado para fotos de EXPO TECH 2026" }],
+  },
+  {
+    id: "techo",
+    kind: "point",
+    axisPosition: 18.1,
+    lane: 2,
+    date: "JUL 2024",
+    period: "JUL 2024",
+    title: "Recolecta de TECHO",
+    organization: "TECHO",
+    location: "Semáforo cerca al Casino Colonial, Antiguo Cuscatlán",
+    subtitle: "Campaña de recolección",
+    description: "Participación en una recolecta desarrollada en el semáforo cercano al Casino Colonial en Antiguo Cuscatlán.",
+    mapQuery: "Casino Colonial Antiguo Cuscatlán El Salvador",
+    values: ["Solidaridad", "Empatía", "Servicio"],
+    highlights: ["Participación comunitaria", "Trabajo en equipo", "Recolección", "Servicio social"],
+    photos: [{ src: null, alt: "Espacio reservado para fotos de la recolecta de TECHO" }],
+  },
+  {
+    id: "math-competition",
+    kind: "point",
+    axisPosition: 39.5,
+    lane: 2,
+    date: "07 MAR 2025",
+    period: "07 MAR 2025",
+    title: "Competencia de Matemática",
+    organization: "Academia Británica Cuscatleca",
+    location: "Santa Tecla, El Salvador",
+    subtitle: "Competencia académica",
+    description: "Participación en una competencia de matemática realizada el 7 de marzo de 2025 en la Academia Británica Cuscatleca.",
+    mapQuery: "Academia Británica Cuscatleca Santa Tecla El Salvador",
+    values: ["Disciplina", "Razonamiento", "Perseverancia"],
+    highlights: ["Matemática", "Resolución de problemas", "Razonamiento lógico", "Competencia académica"],
+    photos: [{ src: null, alt: "Espacio reservado para fotos de la competencia matemática" }],
+  },
+  {
+    id: "coding-competition",
+    kind: "point",
+    axisPosition: 87.3,
+    lane: 4,
+    date: "13 AGO 2026",
+    period: "13 AGO 2026",
+    title: "Competencia de Python y C++",
+    organization: "Escuela Superior de Economía y Negocios (ESEN)",
+    location: "El Salvador",
+    subtitle: "Competencia de programación",
+    description: "Participación en una competencia de programación con Python y C++, realizada el 13 de agosto de 2026 en la ESEN.",
+    mapQuery: "Escuela Superior de Economía y Negocios ESEN El Salvador",
+    values: ["Lógica", "Creatividad", "Perseverancia"],
+    highlights: ["Python", "C++", "Algoritmos", "Resolución de problemas", "Competencia tecnológica"],
+    photos: [{ src: null, alt: "Espacio reservado para fotos de la competencia de programación" }],
+  },
+  {
+    id: "attendance-system",
+    kind: "point",
+    axisPosition: 81.9,
+    lane: 2,
+    date: "JUN 2026",
+    period: "JUN 2026",
+    title: "Sistema de toma de asistencias",
+    organization: "Centro ¡Supérate! Fundación Frech",
+    location: "Antiguo Cuscatlán, La Libertad, El Salvador",
+    subtitle: "Desarrollo de software",
+    description: "Participación en el desarrollo de un sistema de toma de asistencias para el centro ¡Supérate! Fundación Frech durante junio de 2026.",
+    mapQuery: "Supérate Fundación Frech Antiguo Cuscatlán Calle Circunvalación El Salvador",
+    values: ["Responsabilidad", "Colaboración", "Utilidad social"],
+    highlights: ["Análisis", "Desarrollo de software", "Datos", "Automatización", "Asistencia"],
+    photos: [{ src: null, alt: "Espacio reservado para fotos del sistema de asistencias" }],
+  },
+];
+
 const skills = [
   {
     name: "Programming",
+    icon: Code2,
+    summary: "Languages and logic for building solutions and automating work.",
     items: ["Python", "JavaScript", "PHP", "SQL"],
   },
   {
     name: "Web",
+    icon: Globe,
+    summary: "The building blocks behind accessible, responsive web experiences.",
     items: [
       "HTML5",
       "CSS3",
@@ -58,6 +316,8 @@ const skills = [
   },
   {
     name: "Data & AI",
+    icon: Brain,
+    summary: "Methods for exploring patterns, relationships and useful predictions.",
     items: [
       "Pandas",
       "NumPy",
@@ -71,10 +331,14 @@ const skills = [
   },
   {
     name: "Databases",
+    icon: Database,
+    summary: "Structured data, relational models and the queries that connect them.",
     items: ["MySQL", "Relational modeling", "SQL"],
   },
   {
     name: "Tools",
+    icon: Wrench,
+    summary: "A practical toolkit for building, analyzing and organizing projects.",
     items: [
       "Git & GitHub",
       "VS Code",
@@ -87,7 +351,9 @@ const skills = [
     ],
   },
   {
-    name: "Human",
+    name: "Ways of working",
+    icon: Users,
+    summary: "The habits that help me learn with others and work through challenges.",
     items: [
       "Analytical thinking",
       "Autonomous learning",
@@ -104,7 +370,28 @@ const skills = [
 export default function Home() {
   const [filter, setFilter] = useState("All");
   const [openSkill, setOpenSkill] = useState("Data & AI");
+  const [selectedLearning, setSelectedLearning] = useState("coar");
   const [menu, setMenu] = useState(false);
+  const [homeUnlocked, setHomeUnlocked] = useState(false);
+  const [homeOpen, setHomeOpen] = useState(false);
+  const [openPanel, setOpenPanel] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!homeOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setHomeOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [homeOpen]);
+  const [puzzleStep, setPuzzleStep] = useState(0);
+  const [puzzleYearOrder, setPuzzleYearOrder] = useState<string[]>([]);
+  const [homeAnswers, setHomeAnswers] = useState<Record<string, string>>({});
 
   const shown = useMemo(
     () =>
@@ -112,6 +399,16 @@ export default function Home() {
         (p) => filter === "All" || p.category.includes(filter)
       ),
     [filter]
+  );
+  const selectedSkill =
+    skills.find((skill) => skill.name === openSkill) ?? skills[0];
+  const SelectedSkillIcon = selectedSkill?.icon ?? Brain;
+  const selectedSkillItems = selectedSkill?.items ?? [];
+  const selectedLearningItem =
+    learningTimeline.find((item) => item.id === selectedLearning) ?? learningTimeline[0];
+  const hasInstitutional = Boolean(
+    selectedLearningItem.mission &&
+      !selectedLearningItem.mission.startsWith("Información institucional")
   );
 
   const nav = [
@@ -616,86 +913,79 @@ export default function Home() {
 
       {/* INSIGHTS */}
 
-      <section className="section wrap" id="insights">
-        <div className="section-head" data-reveal>
-          <p className="eyebrow">03 / INSIGHTS & ANALYSIS</p>
+      <section className="section wrap insights-section" id="insights">
+        <div className="section-head insights-heading" data-reveal>
+          <p className="eyebrow">DATA & RESEARCH / EL SALVADOR</p>
 
-          <h2>
-            Finding meaning
-            <br />
-            <em>within the data.</em>
-          </h2>
+          <div className="insights-heading-row">
+            <h2>
+              One question.
+              <br />
+              <em>Several data lenses.</em>
+            </h2>
+            <p className="section-note">
+              A research spotlight on how data can make access and place
+              easier to understand.
+            </p>
+          </div>
         </div>
 
-        <div className="about-grid" data-reveal="from-left">
-          <div className="about-text">
-            <p className="lead">
-              Data is more than numbers. It can help us understand
-              how people, resources and opportunities are distributed.
-            </p>
-
+        <div className="about-grid insights-feature" data-reveal="from-left">
+          <div className="insights-feature-copy">
+            <span className="insights-index">RESEARCH SPOTLIGHT / 01</span>
+            <h3>How does ATM availability relate to people and place?</h3>
             <p>
-              Through data analysis, visualization and machine
-              learning, I explore patterns, relationships and
-              possible explanations behind real-world problems.
+              Hotspots Comerciales explores ATM distribution alongside
+              population, rurality and other territorial factors across
+              El Salvador.
             </p>
 
-            <p>
-              My work on financial service accessibility in
-              El Salvador introduced me to the challenges of
-              combining territorial, demographic and socioeconomic
-              information.
-            </p>
+            <div className="insights-tags" aria-label="Research lenses">
+              <span>ATM distribution</span>
+              <span>Population</span>
+              <span>Territory</span>
+            </div>
 
-            <Link className="text-link" href="/projects/hotspots">
-              Explore my research project <ArrowUpRight size={16} />
+            <Link className="insights-link" href="/projects/hotspots">
+              Explore Hotspots Comerciales <ArrowUpRight size={16} />
             </Link>
           </div>
 
-          <div className="principles">
-            <div className="principle">
-              <span>01</span>
+          <div
+            className="insights-visual"
+            role="img"
+            aria-label="Exploratory analysis connecting ATM distribution, population and territory to a question about access."
+          >
+            <div className="insights-visual-topline">
+              <span>ANALYSIS LENSES</span>
+              <span>EXPLORATORY WORK</span>
+            </div>
 
-              <div>
-                <h3>Explore</h3>
-                <p>
-                  Understand the data before choosing a method.
-                </p>
+            <div className="insights-lens-diagram">
+              <span className="insights-orbit insights-orbit-outer" />
+              <span className="insights-orbit insights-orbit-inner" />
+              <div className="insights-lens insights-lens-territory">
+                <span>01</span>
+                <strong>Territory</strong>
+              </div>
+              <div className="insights-lens insights-lens-population">
+                <span>02</span>
+                <strong>Population</strong>
+              </div>
+              <div className="insights-lens insights-lens-services">
+                <span>03</span>
+                <strong>ATM access</strong>
+              </div>
+              <div className="insights-lens-core">
+                <ChartNoAxesCombined size={25} aria-hidden="true" />
+                <strong>ACCESS</strong>
+                <span>the question</span>
               </div>
             </div>
 
-            <div className="principle">
-              <span>02</span>
-
-              <div>
-                <h3>Connect</h3>
-                <p>
-                  Identify relationships between different variables.
-                </p>
-              </div>
-            </div>
-
-            <div className="principle">
-              <span>03</span>
-
-              <div>
-                <h3>Interpret</h3>
-                <p>
-                  Look beyond metrics and consider the real-world
-                  context.
-                </p>
-              </div>
-            </div>
-
-            <div className="principle">
-              <span>04</span>
-
-              <div>
-                <h3>Communicate</h3>
-                <p>
-                  Turn findings into understandable insights.
-                </p>
-              </div>
+            <div className="insights-visual-footer">
+              <span>HOTSPOTS COMERCIALES</span>
+              <span>EL SALVADOR · 2026</span>
             </div>
           </div>
         </div>
@@ -703,89 +993,85 @@ export default function Home() {
 
       {/* COMMUNITY */}
 
-      <section className="section section-soft" id="community">
+      <section className="section section-soft community-section" id="community">
         <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="eyebrow">
-              04 / COMMUNITY & COLLABORATION
-            </p>
+          <div className="section-head community-heading" data-reveal>
+            <p className="eyebrow">COMMUNITY / PEER LEARNING</p>
 
-            <h2>
-              Knowledge grows
-              <br />
-              <em>when it is shared.</em>
-            </h2>
-          </div>
-
-          <div className="about-grid" data-reveal="from-right">
-            <div className="about-text">
-              <p className="lead">
-                I believe learning becomes more meaningful when
-                we help others understand, grow and discover what
-                they are capable of.
-              </p>
-
-              <p>
-                Since high school, I have supported classmates
-                in mathematics and science, as well as helping
-                others learn Excel, Python and programming concepts.
-              </p>
-
-              <p>
-                I try to adapt my explanations to each person&apos;s
-                learning needs, listen carefully and encourage
-                understanding rather than simply providing answers.
+            <div className="community-heading-row">
+              <h2>
+                Learning is better
+                <br />
+                <em>when it travels.</em>
+              </h2>
+              <p className="section-note">
+                I make space for questions, shared understanding and progress
+                that lasts beyond one answer.
               </p>
             </div>
+          </div>
 
-            <div className="principles">
-              <div className="principle">
-                <span>01</span>
-
-                <div>
-                  <h3>Peer learning</h3>
-                  <p>
-                    Sharing knowledge and supporting classmates
-                    through academic challenges.
-                  </p>
-                </div>
+          <div className="about-grid community-feature" data-reveal="from-right">
+            <div className="community-promise">
+              <div className="community-promise-top">
+                <span className="community-emblem">
+                  <Users size={21} aria-hidden="true" />
+                </span>
+                <span>PEER-TO-PEER</span>
               </div>
 
-              <div className="principle">
-                <span>02</span>
+              <h3>
+                Support the person,
+                <br />
+                not just the answer.
+              </h3>
+              <p>
+                Since high school, I&apos;ve helped classmates with
+                mathematics and science and shared Excel, Python and
+                programming concepts.
+              </p>
 
-                <div>
-                  <h3>Active listening</h3>
-                  <p>
-                    Understanding questions and adapting
-                    explanations to different needs.
-                  </p>
-                </div>
+              <div className="community-topics" aria-label="Topics I share">
+                <span>Math & science</span>
+                <span>Excel</span>
+                <span>Python</span>
+                <span>Programming</span>
+              </div>
+            </div>
+
+            <div className="community-method">
+              <div className="community-method-heading">
+                <span>HOW I CONTRIBUTE</span>
+                <span>01 — 03</span>
               </div>
 
-              <div className="principle">
-                <span>03</span>
+              <ol className="community-steps">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <h4>Listen first</h4>
+                    <p>Start with what the person is trying to understand.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <h4>Adapt the explanation</h4>
+                    <p>Choose an example that makes the idea feel clearer.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <h4>Work it through together</h4>
+                    <p>Build understanding, not dependence on an answer.</p>
+                  </div>
+                </li>
+              </ol>
 
-                <div>
-                  <h3>Collaboration</h3>
-                  <p>
-                    Learning from others and contributing
-                    to shared goals.
-                  </p>
-                </div>
-              </div>
-
-              <div className="principle">
-                <span>04</span>
-
-                <div>
-                  <h3>Empathy</h3>
-                  <p>
-                    Recognizing that everyone has a different
-                    learning process.
-                  </p>
-                </div>
-              </div>
+              <Link className="community-link" href="#skills">
+                Explore the skills I share <ArrowUpRight size={15} />
+              </Link>
             </div>
           </div>
         </div>
@@ -804,194 +1090,459 @@ export default function Home() {
           </h2>
         </div>
 
-        <div className="timeline" data-reveal="from-left">
-          <article>
-            <div className="timeline-date">ACADEMIC</div>
-
-            <div>
-              <h3>General High School</h3>
-
-              <p className="timeline-place">
-                Complejo Educativo Católico Monseñor Óscar
-                Arnulfo Romero
-              </p>
-
-              <p>
-                Academic formation with an interest in science,
-                mathematics, technology and learning through projects.
-              </p>
-            </div>
-          </article>
-
-          <article>
-            <div className="timeline-date">3-YEAR PROGRAM</div>
-
-            <div>
-              <h3>¡Supérate! Fundación Frech</h3>
-
-              <p className="timeline-place">
-                English · Informatics · Values
-              </p>
-
-              <p>
-                Integral formation in English, technology,
-                values and personal development, alongside
-                collaborative activities and projects.
-              </p>
-            </div>
-          </article>
-
-          <article>
-            <div className="timeline-date">COMMUNITY</div>
-
-            <div>
-              <h3>Peer learning & tutoring</h3>
-
-              <p className="timeline-place">
-                Academic support · Communication
-              </p>
-
-              <p>
-                Supporting classmates in mathematics, science,
-                Excel and programming by adapting explanations
-                and encouraging understanding of the process.
-              </p>
-            </div>
-          </article>
-
-          <article>
-            <div className="timeline-date">PROJECTS</div>
-
-            <div>
-              <h3>Technology & experimentation</h3>
-
-              <p className="timeline-place">
-                Software · Data · Automation
-              </p>
-
-              <p>
-                Building academic and personal projects,
-                exploring tools, collaborating and learning
-                through practical challenges.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        {/* EDUCATION */}
-
-        <div className="education-heading" id="learning" data-reveal>
-          <p className="eyebrow">EDUCATION / FORMATION</p>
-
-          <h2>
-            Where I learned
-            <br />
-            <em>and keep learning.</em>
-          </h2>
-        </div>
-
-        <div className="education-cards" data-reveal>
-          <div>
-            <span className="eyebrow">HIGH SCHOOL</span>
-
-            <h3>
-              Complejo Educativo Católico Monseñor Óscar
-              Arnulfo Romero
-            </h3>
-
-            <p>Bachillerato General · El Salvador</p>
-          </div>
-
-          <div>
-            <span className="eyebrow">3-YEAR PROGRAM</span>
-
-            <h3>¡Supérate! Fundación Frech</h3>
-
-            <p>
-              English · Informatics · Values · Personal development
-            </p>
-          </div>
-
-          <div>
-            <span className="eyebrow">CERTIFICATION</span>
-
-            <h3>Microsoft Office Specialist</h3>
-
-            <p>Excel Specialist & Excel Expert</p>
-          </div>
-
-          <div>
-            <span className="eyebrow">CONTINUOUS LEARNING</span>
-
-            <h3>Programming & Data</h3>
-
-            <p>
-              Python · Web development · Databases · Machine Learning
-              · Deep Learning exploration
-            </p>
-          </div>
-        </div>
-      </section>
-
-            {/* SKILLS */}
-
-      <section className="section section-soft" id="skills">
-        <div className="wrap">
-          <div className="section-head" data-reveal>
-            <p className="eyebrow">04 / SKILLS & TOOLS</p>
-
-            <h2>
-              Tools I use.
-              <br />
-              <em>Ideas I explore.</em>
-            </h2>
-
-            <p className="section-note">
-              Select a category to explore the technologies
-              and skills I’ve been learning and applying.
-            </p>
-          </div>
-
-          <div className="skills-layout" data-reveal="from-right">
-            <div className="skill-tabs">
-              {skills.map((s) => (
+        <div className="learning-timeline" id="learning" data-reveal>
+          <div className="learning-axis" aria-label="Línea de tiempo 2024 a 2026">
+            <div className="learning-axis-years"><span>2024</span><span>2025</span><span>2026</span></div>
+            <div className="learning-track" role="tablist" aria-label="Estudios, eventos y actividades">
+              {learningTimeline.map((item) => (
                 <button
-                  key={s.name}
-                  onClick={() => setOpenSkill(s.name)}
-                  className={
-                    openSkill === s.name
-                      ? "skill-tab selected"
-                      : "skill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedLearning === item.id}
+                  aria-controls="learning-detail"
+                  aria-label={
+                    item.kind === "bar"
+                      ? `${item.title}, ${item.startDate} a ${item.endDate}`
+                      : item.date
+                        ? `${item.title}, ${item.date}`
+                        : item.title
                   }
+                  className={`learning-node ${item.kind === "point" ? "learning-node-position-point" : "learning-node-position-bar"}`}
+                  key={item.id}
+                  onClick={() => setSelectedLearning(item.id)}
+                  style={{
+                    left: `${item.axisPosition}%`,
+                    top: `${item.lane * 56}px`,
+                    ...(item.kind === "bar" ? { width: `${item.axisWidth ?? 18}%` } : {}),
+                  }}
                 >
-                  {s.name}
-                  <ChevronRight size={16} />
+                  {item.kind === "point" ? (
+                    <>
+                      <span className="learning-node-point" aria-hidden="true"><span /></span>
+                      {item.date && (
+                        <span className="learning-node-date" aria-hidden="true">{item.date}</span>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <span className="learning-bar-dates" aria-hidden="true">
+                        <span>{item.startDate}</span>
+                        <span>{item.endDate}</span>
+                      </span>
+                      <span className="learning-node-bar" aria-hidden="true">
+                        <span className="learning-node-bar-fill" style={{ width: "100%" }} />
+                      </span>
+                    </>
+                  )}
                 </button>
               ))}
             </div>
+          </div>
 
-            <div className="skill-detail">
-              <p className="eyebrow">
-                {openSkill.toUpperCase()} / TOOLKIT
+          <article
+            className="learning-detail"
+            id="learning-detail"
+            role="tabpanel"
+            key={selectedLearningItem.id}
+          >
+            <div className="learning-detail-copy learning-story">
+              <span className="eyebrow">{selectedLearningItem.period}</span>
+              <h3>{selectedLearningItem.title}</h3>
+              <p className="learning-place">
+                <MapPin size={13} aria-hidden="true" />
+                {selectedLearningItem.organization} · {selectedLearningItem.location}
               </p>
 
-              <div className="skill-pills">
-                {skills
-                  .find((s) => s.name === openSkill)
-                  ?.items.map((it, i) => (
-                    <span className="skill-pill" key={it}>
-                      <i>{String(i + 1).padStart(2, "0")}</i>
-                      {it}
+              {selectedLearningItem.motto && (
+                <p className="learning-motto-big">“{selectedLearningItem.motto}”</p>
+              )}
+              <p className="learning-kind">{selectedLearningItem.subtitle}</p>
+              <p className="learning-description">{selectedLearningItem.description}</p>
+
+              {selectedLearningItem.diploma && (
+                <p className="learning-diploma-badge">
+                  <Award size={14} aria-hidden="true" /> {selectedLearningItem.diploma}
+                </p>
+              )}
+
+              {(selectedLearningItem.certificates ?? []).length > 0 && (
+                <div className="learning-medals" aria-label="Certificados">
+                  {(selectedLearningItem.certificates ?? []).map((certificate) => (
+                    <span className="learning-medal" key={certificate}>
+                      {certificate}
                     </span>
                   ))}
+                </div>
+              )}
+
+              {(selectedLearningItem.subjects ?? []).length > 0 && (
+                <div className="learning-cloud" aria-label="Materias que estudié">
+                  {(selectedLearningItem.subjects ?? []).map((subject, index) => (
+                    <span key={subject} style={{ animationDelay: `${index * 35}ms` }}>{subject}</span>
+                  ))}
+                </div>
+              )}
+
+              <div className="learning-panels">
+                {selectedLearningItem.highlights.length > 0 && (
+                  <div className={`learning-panel${openPanel === "qualities" ? " is-open" : ""}`}>
+                    <button
+                      type="button"
+                      className="learning-panel-head"
+                      aria-expanded={openPanel === "qualities"}
+                      aria-controls="learning-panel-qualities"
+                      onClick={() => setOpenPanel((current) => (current === "qualities" ? null : "qualities"))}
+                    >
+                      Cualidades
+                    </button>
+                    <div className="learning-panel-body" id="learning-panel-qualities">
+                      <div className="learning-panel-inner">
+                        <div className="learning-highlights" aria-label="Cualidades">
+                          {selectedLearningItem.highlights.map((highlight, index) => (
+                            <span
+                              key={highlight}
+                              className="learning-chip"
+                              style={{ animationDelay: `${index * 40}ms`, transform: `rotate(${[-2, 1.5, -1, 2][index % 4]}deg)` }}
+                            >
+                              {highlight}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {selectedLearningItem.values.length > 0 && (
+                  <div className={`learning-panel${openPanel === "values" ? " is-open" : ""}`}>
+                    <button
+                      type="button"
+                      className="learning-panel-head"
+                      aria-expanded={openPanel === "values"}
+                      aria-controls="learning-panel-values"
+                      onClick={() => setOpenPanel((current) => (current === "values" ? null : "values"))}
+                    >
+                      Valores
+                    </button>
+                    <div className="learning-panel-body" id="learning-panel-values">
+                      <div className="learning-panel-inner">
+                        <p className="learning-values-text">{selectedLearningItem.values.join(" · ")}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {(selectedLearningItem.callsToAction ?? []).length > 0 && (
+                  <div className={`learning-panel${openPanel === "calls" ? " is-open" : ""}`}>
+                    <button
+                      type="button"
+                      className="learning-panel-head"
+                      aria-expanded={openPanel === "calls"}
+                      aria-controls="learning-panel-calls"
+                      onClick={() => setOpenPanel((current) => (current === "calls" ? null : "calls"))}
+                    >
+                      Llamados a la acción
+                    </button>
+                    <div className="learning-panel-body" id="learning-panel-calls">
+                      <div className="learning-panel-inner">
+                        <div className="learning-notes">
+                          {(selectedLearningItem.callsToAction ?? []).map((item, index) => (
+                            <div className="learning-note" key={item.title} style={{ animationDelay: `${index * 70}ms` }}>
+                              <strong>{item.title}</strong>
+                              <p>{item.text}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {hasInstitutional && (
+                  <div className={`learning-panel${openPanel === "essence" ? " is-open" : ""}`}>
+                    <button
+                      type="button"
+                      className="learning-panel-head"
+                      aria-expanded={openPanel === "essence"}
+                      aria-controls="learning-panel-essence"
+                      onClick={() => setOpenPanel((current) => (current === "essence" ? null : "essence"))}
+                    >
+                      Misión · Visión · Objetivo
+                    </button>
+                    <div className="learning-panel-body" id="learning-panel-essence">
+                      <div className="learning-panel-inner learning-essence-body">
+                        {selectedLearningItem.mission && <p><strong>Su misión:</strong> {selectedLearningItem.mission}</p>}
+                        {selectedLearningItem.vision && <p><strong>Su visión:</strong> {selectedLearningItem.vision}</p>}
+                        {selectedLearningItem.objective && <p><strong>Su objetivo:</strong> {selectedLearningItem.objective}</p>}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <p className="skill-note">
-                I focus on learning through practice, understanding
-                fundamentals and applying tools to real problems.
-                Skills reflect my learning and project experience—not
-                a percentage score.
+              {selectedLearningItem.website && (
+                <a className="learning-site-link" href={selectedLearningItem.website} target="_blank" rel="noreferrer">
+                  Visitar este lugar
+                </a>
+              )}
+            </div>
+
+            <div className="learning-detail-media">
+              {selectedLearningItem.photos.length > 0 ? (
+                <div className="place-gallery" aria-label={`Fotos de ${selectedLearningItem.title}`}>
+                  {selectedLearningItem.photos.map((photo, index) => (
+                    <figure
+                      className={`place-photo ${photo.featured ? "place-photo-featured" : ""} ${photo.src ? "" : "place-photo-placeholder"}`}
+                      key={`${photo.alt}-${index}`}
+                    >
+                      {photo.src ? <SafeImage src={photo.src} alt={photo.alt} /> : (
+                        <div className="place-photo-empty" aria-label={photo.alt}><span>{String(index + 1).padStart(2, "0")}</span></div>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              ) : (
+                <div className="place-gallery place-gallery-empty" aria-label="Espacio reservado para fotos">
+                  <div className="place-photo-empty"><span>01</span></div>
+                  <div className="place-photo-empty"><span>02</span></div>
+                </div>
+              )}
+
+              {selectedLearningItem.mapQuery && (
+                <div className="learning-map">
+                  <iframe
+                    title={`Mapa de ${selectedLearningItem.title}`}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(selectedLearningItem.mapQuery)}&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
+            </div>
+          </article>
+
+          <div className="home-access">
+            <button
+              type="button"
+              className="home-open-btn"
+              onClick={() => setHomeOpen(true)}
+              aria-haspopup="dialog"
+            >
+              Desde casa <ArrowUpRight size={15} />
+            </button>
+          </div>
+
+          {homeOpen &&
+            createPortal(
+              <div className="home-modal-overlay" onClick={() => setHomeOpen(false)}>
+              <div
+                className="home-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="home-modal-title"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className="home-modal-header">
+                  <h2 id="home-modal-title">Desde casa</h2>
+                  <button
+                    type="button"
+                    className="home-modal-close"
+                    onClick={() => setHomeOpen(false)}
+                    aria-label="Cerrar ventana"
+                    autoFocus
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+                <div className="home-portal">
+                  {!homeUnlocked ? (
+                    <div className="home-puzzle">
+                      <span className="eyebrow">EASTER EGG / DESDE CASA</span>
+                      <h3>Encuentra la puerta</h3>
+                      {puzzleStep === 0 ? (
+                        <>
+                          <p className="learning-description">No tiene llaves ni bisagras, pero guarda todo lo que todavía no se ha convertido en código.</p>
+                          <div className="puzzle-answer">
+                            <input
+                              aria-label="Respuesta del acertijo"
+                              placeholder="Escribe una palabra..."
+                              onKeyDown={(event) => {
+                                if (event.key === "Enter") {
+                                  const answer = (event.currentTarget.value ?? "").trim().toLowerCase();
+                                  if (["idea", "imaginacion", "imaginación", "proyecto"].includes(answer)) setPuzzleStep(1);
+                                }
+                              }}
+                            />
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <p className="learning-description">Ordena los años por los que hemos pasado juntos.</p>
+                          <div className="year-puzzle" aria-label="Puzzle de años">
+                            {["2024", "2025", "2026"].map((year) => (
+                              <button
+                                type="button"
+                                key={year}
+                                onClick={() => {
+                                  if (puzzleYearOrder.length < 3) {
+                                    const next = [...puzzleYearOrder, year];
+                                    setPuzzleYearOrder(next);
+                                    if (next.join("-") === "2024-2025-2026") setPuzzleStep(2);
+                                  }
+                                }}
+                              >
+                                {year}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="year-puzzle-result">{puzzleYearOrder.join(" · ") || "Elige el recorrido"}</div>
+                          {puzzleYearOrder.length > 0 && (
+                            <button type="button" className="puzzle-reset" onClick={() => setPuzzleYearOrder([])}>Reiniciar</button>
+                          )}
+                        </>
+                      )}
+                      {puzzleStep === 2 && (
+                        <button type="button" className="puzzle-unlock" onClick={() => setHomeUnlocked(true)}>Abrir “Desde casa”</button>
+                      )}
+                      <button
+                        type="button"
+                        className="puzzle-skip"
+                        onClick={() => { setHomeUnlocked(true); setPuzzleStep(2); }}
+                      >
+                        Saltar puzzle y entrar
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="home-studio">
+                      <span className="eyebrow">ÁREA CREATIVA / DESDE CASA</span>
+                      <h3>Lo que me forma fuera de la línea</h3>
+                      <p className="learning-description">Completa esta galería de recuerdos. Cada respuesta aparece como una pieza de la historia.</p>
+                      <div className="home-prompts">
+                        {[
+                          ["Mascotas", "Quienes han compartido mi casa y cómo han cambiado mi vida."],
+                          ["Experiencias", "Momentos cotidianos que me han marcado."],
+                          ["Reflexiones", "Ideas que vuelven una y otra vez."],
+                          ["Proyectos personales", "Lo que estoy creando sin presión externa."],
+                          ["Personas", "Alguien que me haya enseñado algo importante."],
+                          ["Películas", "Una película que me quedó en la cabeza."],
+                          ["Libros", "Libros, ideas o autores que quiero recordar."],
+                        ].map(([label, prompt], index) => (
+                          <label className="home-prompt" key={label} style={{ "--prompt-delay": `${index * 45}ms` } as React.CSSProperties}>
+                            <span>{String(index + 1).padStart(2, "0")} / {label}</span>
+                            <textarea
+                              rows={3}
+                              placeholder={prompt}
+                              value={homeAnswers[label] ?? ""}
+                              onChange={(event) => setHomeAnswers((current) => ({ ...current, [label]: event.target.value }))}
+                            />
+                          </label>
+                        ))}
+                      </div>
+                      <div className="home-progress">
+                        <span>{Object.values(homeAnswers).filter((answer) => answer.trim()).length} / 7 piezas</span>
+                        <div><i style={{ width: `${(Object.values(homeAnswers).filter((answer) => answer.trim()).length / 7) * 100}%` }} /></div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              </div>,
+              document.body,
+            )}
+        </div>
+      </section>
+
+      {/* SKILLS */}
+
+      <section className="section section-soft" id="skills">
+        <div className="wrap">
+          <div className="section-head skills-heading" data-reveal>
+            <p className="eyebrow">INTERACTIVE TOOLKIT / SKILLS IN PRACTICE</p>
+
+            <div className="skills-heading-row">
+              <h2>
+                Tools I use.
+                <br />
+                <em>Ideas I explore.</em>
+              </h2>
+              <p className="section-note">
+                Choose a focus area to see the tools and ways of working
+                I bring to projects.
               </p>
+            </div>
+          </div>
+
+          <div className="skills-layout skills-explorer" data-reveal="from-right">
+            <nav className="skill-tabs" aria-label="Skill categories">
+              {skills.map((skill, index) => {
+                const SkillIcon = skill.icon;
+
+                return (
+                  <button
+                    type="button"
+                    key={skill.name}
+                    onClick={() => setOpenSkill(skill.name)}
+                    className={
+                      openSkill === skill.name
+                        ? "skill-tab selected"
+                        : "skill-tab"
+                    }
+                    aria-pressed={openSkill === skill.name}
+                  >
+                    <span className="skill-tab-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="skill-tab-copy">
+                      <span>{skill.name}</span>
+                      <small>{skill.items.length} entries</small>
+                    </span>
+                    <SkillIcon size={17} aria-hidden="true" />
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="skill-detail" aria-live="polite">
+              <div className="skill-detail-topline">
+                <span>SELECTED FOCUS</span>
+                <span>{String(selectedSkillItems.length).padStart(2, "0")} ENTRIES</span>
+              </div>
+
+              <div className="skill-detail-title">
+                <span className="skill-detail-icon">
+                  <SelectedSkillIcon size={23} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>{selectedSkill?.name ?? openSkill}</h3>
+                  <p>{selectedSkill?.summary}</p>
+                </div>
+              </div>
+
+              <div className="skill-tools">
+                {selectedSkillItems.map((item) => {
+                  const isLearning = item.endsWith(" · learning");
+                  const label = isLearning
+                    ? item.replace(" · learning", "")
+                    : item;
+
+                  return (
+                    <span className="skill-tool" key={item}>
+                      <span className="skill-tool-dot" aria-hidden="true" />
+                      <span>{label}</span>
+                      {isLearning && <small>LEARNING</small>}
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="skill-detail-foot">
+                <span>IN PRACTICE</span>
+                <p>
+                  A working inventory of tools I use or am actively learning,
+                  not a self-assigned proficiency score.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -1102,6 +1653,7 @@ function ContactForm() {
           name: data.get("name"),
           email: data.get("email"),
           message: data.get("message"),
+          company: data.get("company"),
         }),
       });
 
@@ -1163,6 +1715,15 @@ function ContactForm() {
           rows={4}
         />
       </label>
+
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ display: "none" }}
+      />
 
       <button
         className="btn-primary form-submit"

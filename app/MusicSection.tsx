@@ -1,8 +1,16 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  SkipBack,
+  SkipForward,
+} from "lucide-react";
 
 import { musicArtists } from "@/data/music";
 
@@ -14,13 +22,25 @@ const musicQueue = musicArtists.flatMap((artist) =>
   }))
 );
 
-const initialPlayerColor = "hsl(142 32% 72%)";
-
 const artistTrackOffsets = musicArtists.map((_, artistIndex) =>
   musicArtists
     .slice(0, artistIndex)
     .reduce((count, artist) => count + artist.tracks.length, 0)
 );
+
+const artistSlides = [
+  {
+    artist: musicArtists[musicArtists.length - 1],
+    artistIndex: musicArtists.length - 1,
+    isClone: true,
+  },
+  ...musicArtists.map((artist, artistIndex) => ({
+    artist,
+    artistIndex,
+    isClone: false,
+  })),
+  { artist: musicArtists[0], artistIndex: 0, isClone: true },
+];
 
 function formatTime(seconds: number) {
   const safeSeconds = Number.isFinite(seconds)
@@ -29,33 +49,6 @@ function formatTime(seconds: number) {
   const minutes = Math.floor(safeSeconds / 60);
   const remainder = String(safeSeconds % 60).padStart(2, "0");
   return `${minutes}:${remainder}`;
-}
-
-function getPlayerColor(red: number, green: number, blue: number) {
-  const channels = [red, green, blue].map((channel) => channel / 255);
-  const maximum = Math.max(...channels);
-  const minimum = Math.min(...channels);
-  const delta = maximum - minimum;
-  const lightness = (maximum + minimum) / 2;
-  const saturation =
-    delta === 0 ? 0 : delta / (1 - Math.abs(2 * lightness - 1));
-  let hue = 0;
-
-  if (delta > 0) {
-    if (maximum === channels[0]) {
-      hue = 60 * (((channels[1] - channels[2]) / delta) % 6);
-    } else if (maximum === channels[1]) {
-      hue = 60 * ((channels[2] - channels[0]) / delta + 2);
-    } else {
-      hue = 60 * ((channels[0] - channels[1]) / delta + 4);
-    }
-  }
-
-  const adaptedHue = saturation < 0.08 ? 142 : (hue + 360) % 360;
-  const adaptedSaturation = Math.round(
-    Math.max(0.32, Math.min(0.62, saturation)) * 100
-  );
-  return `hsl(${Math.round(adaptedHue)} ${adaptedSaturation}% 72%)`;
 }
 
 function ArtistPortrait({
@@ -77,11 +70,10 @@ function ArtistPortrait({
           alt={`${artist.name} portrait`}
           fill
           quality={95}
-          sizes="(max-width: 650px) 88px, 132px"
+          sizes="(max-width: 650px) 768px, (max-width: 900px) 708px, 1080px"
           onError={() => setUnavailable(true)}
         />
       )}
-      <span className="music-portrait-caption">ARTIST PORTRAIT</span>
     </div>
   );
 }
@@ -177,27 +169,134 @@ function AdjacentTrackButton({
 
 export default function MusicSection() {
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const [activeArtistIndex, setActiveArtistIndex] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [playerColor, setPlayerColor] = useState(initialPlayerColor);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
   const [isMvVisible, setIsMvVisible] = useState(true);
   const [playerError, setPlayerError] = useState("");
   const [coverAvailable, setCoverAvailable] = useState(true);
+  const [transitionCover, setTransitionCover] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const musicLibraryRef = useRef<HTMLDivElement>(null);
   const currentTrackIndexRef = useRef(currentTrackIndex);
   const loadedVideoRef = useRef("");
+  const trackTransitionTimeoutRef = useRef<number | undefined>(undefined);
   const currentTrack = musicQueue[currentTrackIndex];
-  const playerBackground = playerColor;
   const safeCurrentTime = Number.isFinite(currentTime)
     ? Math.max(0, currentTime)
     : 0;
   const safeDuration = Number.isFinite(duration) ? Math.max(0, duration) : 0;
   const previousTrack = musicQueue[currentTrackIndex - 1];
   const nextTrack = musicQueue[currentTrackIndex + 1];
+  const previousArtistIndex =
+    (activeArtistIndex + musicArtists.length - 1) % musicArtists.length;
+  const nextArtistIndex = (activeArtistIndex + 1) % musicArtists.length;
+  const previousArtistSlideIndex =
+    activeArtistIndex === 0 ? 0 : activeArtistIndex;
+  const nextArtistSlideIndex =
+    activeArtistIndex === musicArtists.length - 1
+      ? artistSlides.length - 1
+      : activeArtistIndex + 2;
 
   currentTrackIndexRef.current = currentTrackIndex;
+
+  useEffect(() => {
+    const library = musicLibraryRef.current;
+    if (!library) return;
+
+    const artists = Array.from(
+      library.querySelectorAll<HTMLElement>(".music-artist")
+    );
+    const firstArtist = artists[0];
+    const firstRealArtist = artists[1];
+    if (!firstArtist || !firstRealArtist) return;
+
+    library.scrollLeft =
+      firstRealArtist.offsetLeft -
+      firstArtist.offsetLeft -
+      (library.clientWidth - firstRealArtist.offsetWidth) / 2;
+
+    const getClosestArtistIndex = () => {
+      const libraryCenter = library.scrollLeft + library.clientWidth / 2;
+      let closestIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      artists.forEach((artist, index) => {
+        const artistCenter =
+          artist.offsetLeft -
+          firstArtist.offsetLeft +
+          artist.offsetWidth / 2;
+        const distance = Math.abs(artistCenter - libraryCenter);
+        if (distance < closestDistance) {
+          closestIndex = index;
+          closestDistance = distance;
+        }
+      });
+
+      return closestIndex;
+    };
+
+    const updateActiveArtist = () => {
+      const slideIndex = getClosestArtistIndex();
+      const artistIndex =
+        (slideIndex - 1 + musicArtists.length) % musicArtists.length;
+      setActiveArtistIndex((current) =>
+        current === artistIndex ? current : artistIndex
+      );
+    };
+
+    let scrollEndTimeout: number | undefined;
+    const handleScroll = () => {
+      updateActiveArtist();
+      window.clearTimeout(scrollEndTimeout);
+      scrollEndTimeout = window.setTimeout(() => {
+        const slideIndex = getClosestArtistIndex();
+        const destinationIndex =
+          slideIndex === 0
+            ? artists.length - 2
+            : slideIndex === artists.length - 1
+              ? 1
+              : -1;
+        const destination = artists[destinationIndex];
+        if (!destination) return;
+
+        library.scrollLeft =
+          destination.offsetLeft -
+          firstArtist.offsetLeft -
+          (library.clientWidth - destination.offsetWidth) / 2;
+        updateActiveArtist();
+      }, 120);
+    };
+
+    library.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", updateActiveArtist);
+    updateActiveArtist();
+
+    return () => {
+      window.clearTimeout(scrollEndTimeout);
+      library.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateActiveArtist);
+    };
+  }, []);
+
+  function scrollToArtist(index: number) {
+    const library = musicLibraryRef.current;
+    const artist = library?.querySelectorAll<HTMLElement>(".music-artist")[index];
+    const firstArtist = library?.querySelector<HTMLElement>(".music-artist");
+    if (!library || !artist || !firstArtist) return;
+
+    const left =
+      artist.offsetLeft -
+      firstArtist.offsetLeft -
+      (library.clientWidth - artist.offsetWidth) / 2;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "auto"
+      : "smooth";
+    library.scrollTo({ left, behavior });
+  }
 
   function reportPlaybackError(error: unknown) {
     setIsPlaying(false);
@@ -216,12 +315,36 @@ export default function MusicSection() {
     });
   }
 
+  const clearTrackTransition = useCallback(() => {
+    if (trackTransitionTimeoutRef.current !== undefined) {
+      window.clearTimeout(trackTransitionTimeoutRef.current);
+      trackTransitionTimeoutRef.current = undefined;
+    }
+    setTransitionCover("");
+  }, []);
+
   function playTrack(index: number) {
     const selectedTrack = musicQueue[index];
     if (!selectedTrack) return;
 
     const video = videoRef.current;
+    const previousTrack = musicQueue[currentTrackIndexRef.current];
     const isCurrentTrack = currentTrackIndexRef.current === index;
+
+    if (!isCurrentTrack) {
+      clearTrackTransition();
+      if (
+        previousTrack &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        setTransitionCover(previousTrack.cover);
+        trackTransitionTimeoutRef.current = window.setTimeout(() => {
+          trackTransitionTimeoutRef.current = undefined;
+          setTransitionCover("");
+        }, 420);
+      }
+    }
+
     currentTrackIndexRef.current = index;
     setCurrentTrackIndex(index);
     setIsPlayerOpen(true);
@@ -246,6 +369,7 @@ export default function MusicSection() {
   }
 
   function closePlayer() {
+    clearTrackTransition();
     videoRef.current?.pause();
     setIsPlaying(false);
     setIsPlayerOpen(false);
@@ -258,6 +382,7 @@ export default function MusicSection() {
     document.body.style.overflow = "hidden";
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        clearTrackTransition();
         videoRef.current?.pause();
         setIsPlaying(false);
         setIsPlayerOpen(false);
@@ -269,53 +394,20 @@ export default function MusicSection() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isPlayerOpen]);
+  }, [clearTrackTransition, isPlayerOpen]);
 
   useEffect(() => {
-    let active = true;
     setCoverAvailable(true);
-    setPlayerColor(initialPlayerColor);
-
-    const image = new window.Image();
-    image.onload = () => {
-      if (!active) return;
-      const canvas = document.createElement("canvas");
-      canvas.width = 24;
-      canvas.height = 24;
-      const context = canvas.getContext("2d");
-      if (!context) return;
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-      const colors = new Map<string, number>();
-      for (let index = 0; index < pixels.length; index += 4) {
-        if ((pixels[index + 3] ?? 0) < 128) continue;
-        const red = Math.floor((pixels[index] ?? 0) / 32) * 32;
-        const green = Math.floor((pixels[index + 1] ?? 0) / 32) * 32;
-        const blue = Math.floor((pixels[index + 2] ?? 0) / 32) * 32;
-        const color = `${red}, ${green}, ${blue}`;
-        colors.set(color, (colors.get(color) ?? 0) + 1);
-      }
-      const dominant = [...colors.entries()].sort(
-        (first, second) => second[1] - first[1]
-      )[0];
-      if (dominant) {
-        const [red = 0, green = 0, blue = 0] = dominant[0]
-          .split(",")
-          .map(Number);
-        setPlayerColor(getPlayerColor(red, green, blue));
-      }
-    };
-    image.onerror = () => {
-      if (active) setCoverAvailable(false);
-    };
-    image.src = currentTrack.cover;
-
-    return () => {
-      active = false;
-      image.onload = null;
-      image.onerror = null;
-    };
   }, [currentTrack.cover]);
+
+  useEffect(
+    () => () => {
+      if (trackTransitionTimeoutRef.current !== undefined) {
+        window.clearTimeout(trackTransitionTimeoutRef.current);
+      }
+    },
+    []
+  );
 
   const togglePlayback = () => {
     const video = videoRef.current;
@@ -374,87 +466,142 @@ export default function MusicSection() {
           </p>
         </div>
 
-        <div
-          className="music-library"
-          role="region"
-          aria-label="Music artists, scroll horizontally"
-          tabIndex={0}
-        >
-          {musicArtists.map((artist, artistIndex) => (
-            <article
-              className="music-artist"
-              data-reveal={artistIndex % 2 === 0 ? "from-left" : "from-right"}
-              key={artist.name}
-            >
-              <div
-                className="music-artist-backdrop"
-                style={{ backgroundImage: `url("${artist.cover}")` }}
-                aria-hidden="true"
-              />
-              <div className="music-artist-profile">
-                <ArtistPortrait artist={artist} />
-                <div className="music-artist-heading">
-                  <span className="music-artist-index">
-                    ARTIST {String(artistIndex + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{artist.name}</h3>
-                  <span className="music-track-count">
-                    {String(artist.tracks.length).padStart(2, "0")} TRACK
-                    {artist.tracks.length === 1 ? "" : "S"}
-                  </span>
-                </div>
-              </div>
+        <div className="music-library-controls">
+          <span className="music-library-position" aria-live="polite">
+            ARTIST {String(activeArtistIndex + 1).padStart(2, "0")} /{" "}
+            {String(musicArtists.length).padStart(2, "0")}
+          </span>
+        </div>
 
-              <ol className="music-tracklist">
-                {artist.tracks.map((track, trackIndex) => {
-                  const queueIndex = artistTrackOffsets[artistIndex] + trackIndex;
-                  return (
-                    <li data-reveal key={track.title}>
-                      <button
-                        type="button"
-                        className="music-track"
-                        onClick={() => playTrack(queueIndex)}
-                        aria-pressed={queueIndex === currentTrackIndex}
-                        aria-label={`Play ${track.title} by ${artist.name}`}
-                      >
-                        <span className="music-track-number">
-                          {String(trackIndex + 1).padStart(2, "0")}
-                        </span>
-                        <TrackCover
-                          cover={track.cover}
-                          initials={artist.initials}
-                        />
-                        <span className="music-track-title">{track.title}</span>
-                        <span className="music-track-action" aria-hidden="true">
-                          {queueIndex === currentTrackIndex && isPlaying ? (
-                            <Pause size={14} fill="currentColor" />
-                          ) : (
-                            <Play size={14} fill="currentColor" />
-                          )}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </article>
-          ))}
+        <div className="music-library-carousel">
+          <button
+            type="button"
+            className="music-library-arrow"
+            onClick={() => scrollToArtist(previousArtistSlideIndex)}
+            aria-label={`Previous artist: ${musicArtists[previousArtistIndex].name}`}
+          >
+            <ChevronLeft size={19} aria-hidden="true" />
+          </button>
+          <div
+            className="music-library"
+            ref={musicLibraryRef}
+            role="region"
+            aria-label="Music artists; swipe or scroll horizontally to browse"
+            tabIndex={0}
+          >
+            {artistSlides.map(({ artist, artistIndex, isClone }) => (
+              <article
+                className="music-artist"
+                key={`${artistIndex}-${isClone ? "clone" : "artist"}`}
+                aria-hidden={isClone || undefined}
+              >
+                <div
+                  className="music-artist-backdrop"
+                  style={{ backgroundImage: `url("${artist.cover}")` }}
+                  aria-hidden="true"
+                />
+                <div className="music-artist-profile">
+                  <ArtistPortrait artist={artist} />
+                  <div className="music-artist-heading">
+                    <span className="music-artist-index">
+                      ARTIST {String(artistIndex + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{artist.name}</h3>
+                    <span className="music-track-count">
+                      {String(artist.tracks.length).padStart(2, "0")} TRACK
+                      {artist.tracks.length === 1 ? "" : "S"}
+                    </span>
+                  </div>
+                  <div className="music-artist-signature">
+                    <span>ARTIST SIGNATURE</span>
+                    <p>{artist.signature}</p>
+                  </div>
+                  <p className="music-artist-reflection">
+                    {artist.reflection}
+                  </p>
+                </div>
+
+                <ol
+                  className="music-tracklist"
+                  aria-label={`${artist.name} songs`}
+                  tabIndex={isClone ? -1 : 0}
+                >
+                  {artist.tracks.map((track, trackIndex) => {
+                    const queueIndex =
+                      artistTrackOffsets[artistIndex] + trackIndex;
+                    return (
+                      <li data-reveal key={track.title}>
+                        <button
+                          type="button"
+                          className="music-track"
+                          tabIndex={isClone ? -1 : undefined}
+                          onClick={() => playTrack(queueIndex)}
+                          aria-pressed={queueIndex === currentTrackIndex}
+                          aria-label={`Play ${track.title} by ${artist.name}`}
+                        >
+                          <span className="music-track-number">
+                            {String(trackIndex + 1).padStart(2, "0")}
+                          </span>
+                          <TrackCover
+                            cover={track.cover}
+                            initials={artist.initials}
+                          />
+                          <span className="music-track-title">
+                            {track.title}
+                          </span>
+                          <span
+                            className="music-track-action"
+                            aria-hidden="true"
+                          >
+                            {queueIndex === currentTrackIndex && isPlaying ? (
+                              <Pause size={14} fill="currentColor" />
+                            ) : (
+                              <Play size={14} fill="currentColor" />
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </article>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="music-library-arrow"
+            onClick={() => scrollToArtist(nextArtistSlideIndex)}
+            aria-label={`Next artist: ${musicArtists[nextArtistIndex].name}`}
+          >
+            <ChevronRight size={19} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
       <div
         className="music-now-playing"
-        style={
-          {
-            background: playerBackground,
-            "--player-surface": playerBackground,
-          } as CSSProperties
-        }
         hidden={!isPlayerOpen}
         role="dialog"
         aria-modal={isPlayerOpen}
         aria-label={`Now playing ${currentTrack.title} by ${currentTrack.artistName}`}
       >
+        {isPlayerOpen && (
+          <>
+            <div
+              className="music-player-backdrop"
+              style={{ backgroundImage: `url("${currentTrack.cover}")` }}
+              aria-hidden="true"
+            />
+            {transitionCover && (
+              <div
+                key={`backdrop-${currentTrackIndex}`}
+                className="music-player-backdrop music-player-backdrop-exiting"
+                style={{ backgroundImage: `url("${transitionCover}")` }}
+                aria-hidden="true"
+              />
+            )}
+          </>
+        )}
         <div className="music-now-playing-inner">
           <header className="music-now-playing-header">
             <button
@@ -478,7 +625,7 @@ export default function MusicSection() {
             </button>
           </header>
 
-          <div className="music-video-stage" style={{ backgroundColor: playerColor }}>
+          <div className="music-video-stage">
             <video
               ref={videoRef}
               className="music-video"
@@ -522,11 +669,19 @@ export default function MusicSection() {
                 </span>
               )}
             </div>
+            {transitionCover && (
+              <div
+                key={`video-cover-${currentTrackIndex}`}
+                className="music-video-transition-cover"
+                style={{ backgroundImage: `url("${transitionCover}")` }}
+                aria-hidden="true"
+              />
+            )}
           </div>
 
           <div className="music-now-playing-controls">
             <div className="music-now-playing-toolbar">
-              <div className="music-now-playing-track">
+              <div className="music-now-playing-track" key={currentTrackIndex}>
                 <span className="music-player-kicker">
                   {isPlaying ? "NOW PLAYING" : "SELECTED TRACK"}
                 </span>
@@ -572,7 +727,6 @@ export default function MusicSection() {
                 onChange={(event) => seek(event.currentTarget.valueAsNumber)}
                 disabled={safeDuration === 0}
                 aria-label="Video progress"
-                style={{ accentColor: playerColor }}
               />
               <span>{formatTime(duration)}</span>
             </div>
