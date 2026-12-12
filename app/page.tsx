@@ -42,7 +42,7 @@ const categories = [
 ];
 
 const projectCovers: Record<string, string> = {
-  maze: "/projects/covers/maze.svg",
+  maze: "/projects/maze%20python/images/maze-menu.png",
   garden: "/projects/covers/garden.svg",
   "expo-tech": "/projects/covers/expo-tech.svg",
 };

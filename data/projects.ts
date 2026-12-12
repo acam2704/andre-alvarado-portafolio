@@ -89,24 +89,24 @@ export const projects: Project[] = [
   {
     slug: "hotspots",
     number: "01",
-    title: "Hotspots Comerciales",
-    subtitle: "Accesibilidad territorial a servicios financieros",
+    title: "Commercial Hotspots",
+    subtitle: "Territorial access to financial services",
     category: ["Data Analysis", "Machine Learning", "Geospatial"],
     year: "2026",
     status: "Research project",
     description:
-      "Exploración territorial de la distribución de cajeros automáticos y su relación con variables demográficas y socioeconómicas en El Salvador.",
+      "Territorial exploration of the distribution of automated teller machines and their relationship with demographic and socioeconomic variables in El Salvador.",
     problem:
-      "La distribución de servicios financieros no es uniforme. Comprender cómo se relaciona la disponibilidad de ATM con la población, la ruralidad y otras características territoriales ayuda a explorar posibles brechas de acceso.",
+      "The distribution of financial services is not uniform. Understanding how ATM availability relates to population, rurality and other territorial characteristics helps explore possible access gaps.",
     goal:
-      "Integrar datos territoriales, demográficos y de ATM para analizar patrones y explorar agrupamientos de distritos.",
+      "Integrate territorial, demographic and ATM data to analyze patterns and explore district groupings.",
     approach: [
-      "Integración y limpieza de fuentes territoriales y tabulares",
-      "Construcción de variables y proporciones por distrito",
-      "Exploración y visualización de datos",
-      "Transformaciones y escalamiento de variables",
-      "Aplicación de clustering y evaluación",
-      "Interpretación de resultados por territorio",
+      "Integration and cleaning of territorial and tabular sources",
+      "Construction of variables and proportions by district",
+      "Data exploration and visualization",
+      "Variable transformations and scaling",
+      "Clustering application and evaluation",
+      "Interpretation of results by territory",
     ],
     tools: [
       "Python",
@@ -120,29 +120,29 @@ export const projects: Project[] = [
       "PCA",
     ],
     outcome:
-      "Se construyó un flujo de análisis territorial y modelos exploratorios para comparar patrones entre entidades financieras. Agrega aquí tus resultados, métricas y mapas definitivos.",
+      "A territorial analysis workflow and exploratory models were built to compare patterns across financial institutions.",
     learning:
-      "Aprendí que la calidad de los datos, el diseño de variables y la interpretación importan tanto como aplicar un algoritmo. Los resultados requieren contexto territorial y no deben interpretarse automáticamente como causalidad.",
+      "I learned that data quality, variable design and interpretation matter just as much as applying an algorithm. Results require territorial context and should not automatically be interpreted as causality.",
     accent: "mint",
     links: [
         {
-            label: "Análisis territorial y modelos (Colab)",
+            label: "Territorial analysis and models (Colab)",
             url: portfolioLinks.hotspotsAnalysis,
         },
         {
-            label: "Limpieza y procesamiento de datos (Colab)",
+            label: "Data cleaning and processing (Colab)",
             url: portfolioLinks.hotspotsDataCleaning,
         },
         {
-            label: "Implementación de KNN (Colab)",
+            label: "KNN implementation (Colab)",
             url: portfolioLinks.knn,
         },
         {
-            label: "Clustering con K-Means",
+            label: "Clustering with K-Means",
             url: portfolioLinks.kmeansClustering,
         },
         {
-            label: "Repositorio de datasets",
+            label: "Dataset repository",
             url: portfolioLinks.fedeUsefulData,
         },
     ],
@@ -184,23 +184,23 @@ export const projects: Project[] = [
     slug: "ai-challenge",
     number: "02",
     title: "AI Challenge",
-    subtitle: "Clustering y clasificación con K-Means & KNN",
+    subtitle: "Clustering and classification with K-Means & KNN",
     category: ["Machine Learning", "Data Analysis"],
     year: "2026",
     status: "Course challenge",
     description:
-      "Experimentación con técnicas de aprendizaje automático para explorar agrupamientos y evaluar modelos a partir de variables analizadas.",
+      "Experimentation with machine learning techniques to explore groupings and evaluate models based on analyzed variables.",
     problem:
-      "Encontrar estructura en datos multidimensionales requiere explorar relaciones, preparar variables y comparar metodologías de forma crítica.",
+      "Finding structure in multidimensional data requires exploring relationships, preparing variables and critically comparing methodologies.",
     goal:
-      "Aplicar K-Means y KNN, estudiar la influencia de las variables y comparar configuraciones usando métricas y visualizaciones.",
+      "Apply K-Means and KNN, study the influence of variables and compare configurations using metrics and visualizations.",
     approach: [
-      "Exploración y preparación del dataset",
-      "Transformación de variables y escalamiento",
-      "Análisis de componentes principales (PCA)",
-      "Pruebas de distintos valores de K",
-      "Evaluación de agrupamientos y modelos",
-      "Visualización e interpretación",
+      "Exploration and preparation of the dataset",
+      "Variable transformation and scaling",
+      "Principal component analysis (PCA)",
+      "Testing different values of K",
+      "Evaluation of groupings and models",
+      "Visualization and interpretation",
     ],
     tools: [
       "Python",
@@ -213,23 +213,23 @@ export const projects: Project[] = [
       "Seaborn",
     ],
     outcome:
-      "Se compararon diferentes configuraciones y se analizaron métricas y resultados. Inserta las tablas y conclusiones finales verificadas de tu notebook.",
+      "Different configurations were compared and metrics and results were analyzed.",
     learning:
-      "Comprendí que una métrica aislada no cuenta toda la historia: es necesario considerar el objetivo, la escala de los datos, el comportamiento de los grupos y las limitaciones del modelo.",
+      "I understood that a single metric does not tell the whole story: it is necessary to consider the goal, the scale of the data, the behavior of the groups and the limitations of the model.",
     accent: "sage",
     links: [
         {
-            label: "Redes neuronales",
+            label: "Neural networks",
             url: portfolioLinks.neuralNetworks,
         },
         {
-            label: "Visión artificial con CNN",
+            label: "Computer vision with CNN",
             url: portfolioLinks.cnnVision,
         },
         {
-            label: "Inteligencia artificial ética",
+            label: "Ethical artificial intelligence",
             url: portfolioLinks.aiEthics,
-        },              
+        },
     ],
     evidence: [
       {
@@ -257,22 +257,22 @@ export const projects: Project[] = [
     slug: "regression",
     number: "03",
     title: "Linear Regression",
-    subtitle: "Modelar relaciones y estimar tendencias",
+    subtitle: "Modeling relationships and estimating trends",
     category: ["Machine Learning", "Python"],
     year: "2026",
     status: "Learning exercise",
     description:
-      "Implementación y análisis de un modelo de regresión lineal para estudiar la relación entre variables y comprender predicciones.",
+      "Implementation and analysis of a linear regression model to study relationships between variables and understand predictions.",
     problem:
-      "Observar datos y describir tendencias no siempre basta; un modelo permite cuantificar relaciones y evaluar predicciones.",
+      "Observing data and describing trends is not always enough; a model makes it possible to quantify relationships and evaluate predictions.",
     goal:
-      "Construir y analizar un modelo de regresión lineal, visualizar la relación y revisar su desempeño.",
+      "Build and analyze a linear regression model, visualize the relationship and review its performance.",
     approach: [
-      "Revisión y preparación de datos",
-      "Selección de variables",
-      "Entrenamiento del modelo",
-      "Visualización de la recta",
-      "Evaluación e interpretación de resultados",
+      "Data review and preparation",
+      "Variable selection",
+      "Model training",
+      "Visualization of the regression line",
+      "Evaluation and interpretation of results",
     ],
     tools: [
       "Python",
@@ -282,13 +282,13 @@ export const projects: Project[] = [
       "Jupyter Notebook",
     ],
     outcome:
-      "Actividad de aprendizaje sobre ajuste lineal y evaluación. Añade aquí los gráficos, valores y conclusión exacta de tu ejercicio.",
+      "Learning activity on linear fitting and evaluation.",
     learning:
-      "Practiqué interpretar la relación entre variables, observar errores y entender que un modelo sencillo puede ser útil, pero sus supuestos y límites deben revisarse.",
+      "I practiced interpreting relationships between variables, observing errors and understanding that a simple model can be useful, but its assumptions and limits must be reviewed.",
     accent: "olive",
     links: [
         {
-            label: "Regresión logística y árbol de decisión (Colab)",
+            label: "Logistic regression and decision tree (Colab)",
             url: "https://colab.research.google.com/drive/1a-yxGpBeZ5q9rv3TZ_9GzYBjg_wZ6VR8?usp=sharing",
         },
         {
@@ -338,22 +338,22 @@ export const projects: Project[] = [
     slug: "maze",
     number: "04",
     title: "Maze Solver",
-    subtitle: "Algoritmos, decisiones y búsqueda de caminos",
+    subtitle: "Algorithms, decisions and path finding",
     category: ["Algorithms", "Python"],
     year: "2026",
     status: "Algorithm exercise",
     description:
-      "Resolución de un laberinto mediante lógica algorítmica, exploración de caminos y decisiones sobre movimientos posibles.",
+      "Solving a maze through algorithmic logic, path exploration and decisions about possible moves.",
     problem:
-      "Encontrar una salida en un espacio limitado implica representar el problema, identificar estados y decidir qué caminos explorar.",
+      "Finding an exit in a limited space involves representing the problem, identifying states and deciding which paths to explore.",
     goal:
-      "Aplicar estructuras algorítmicas y lógica de decisión para encontrar una ruta y evidenciar el proceso.",
+      "Apply algorithmic structures and decision logic to find a route and show evidence of the process.",
     approach: [
-      "Representación del laberinto",
-      "Definición de estados y movimientos válidos",
-      "Exploración de caminos",
-      "Manejo de condiciones de bloqueo",
-      "Visualización del recorrido y resultado",
+      "Representation of the maze",
+      "Definition of states and valid moves",
+      "Path exploration with BFS and DFS",
+      "Handling of blocked conditions",
+      "Visualization of the route and result",
     ],
     tools: [
       "Python",
@@ -362,39 +362,76 @@ export const projects: Project[] = [
       "Decision logic",
     ],
     outcome:
-      "El algoritmo explora las opciones definidas y busca alcanzar la salida. Incluye tus capturas y explicación específica del algoritmo que implementaste.",
+      "The solver explores the defined options and finds the exit route using BFS or DFS, depending on the selected method.",
     learning:
-      "Fortalecí la lógica, la descomposición de problemas, la recursividad y el seguimiento paso a paso de una solución.",
+      "I strengthened logic, problem decomposition, recursion and step-by-step tracking of a solution.",
     accent: "forest",
     links: [
         {
-            label: "Ver repositorio en GitHub",
+            label: "View repository on GitHub",
             url: "https://github.com/acam2704/Maze-Python",
         },
     ],
-    evidence: [],
+    evidence: [
+      {
+        title: "Application Menu",
+        description: "Main menu of the Maze Solver application.",
+        type: "image",
+        url: "/projects/maze%20python/images/maze-menu.png",
+      },
+      {
+        title: "Solving Options",
+        description: "Options to choose a solving method and maze difficulty.",
+        type: "image",
+        url: "/projects/maze%20python/images/maze-options.png",
+      },
+      {
+        title: "Breadth-First Search",
+        description: "Maze solved with breadth-first search (BFS).",
+        type: "image",
+        url: "/projects/maze%20python/images/maze-bfs-sample.png",
+      },
+      {
+        title: "Depth-First Search",
+        description: "Maze solved with depth-first search (DFS).",
+        type: "image",
+        url: "/projects/maze%20python/images/maze-dfs-sample.png",
+      },
+      {
+        title: "BFS vs DFS",
+        description: "Comparison of the routes found by BFS and DFS on the same maze.",
+        type: "image",
+        url: "/projects/maze%20python/images/maze-bfs&dfs-sample.png",
+      },
+      {
+        title: "Hard Maze Sample",
+        description: "A hard-difficulty maze generated by the application.",
+        type: "image",
+        url: "/projects/maze%20python/images/maze-sample-hard1.png",
+      },
+    ],
   },
 
   {
     slug: "attendance",
     number: "05",
     title: "Attendance Management",
-    subtitle: "Una herramienta para organizar y comprender registros",
+    subtitle: "A tool to organize and understand records",
     category: ["Software Development", "Database Design"],
     year: "2025–2026",
     status: "Ongoing / prototype",
     description:
-      "Conceptualización y desarrollo de una herramienta para registrar asistencias, organizar datos y facilitar el seguimiento por estudiantes y personal.",
+      "Conceptualization and development of a tool to record attendance, organize data and facilitate tracking by students and staff.",
     problem:
-      "Registrar, consultar y resumir asistencia manualmente puede consumir tiempo y dificultar la detección de patrones o el seguimiento oportuno.",
+      "Recording, querying and summarizing attendance manually can consume time and make it difficult to detect patterns or follow up in a timely manner.",
     goal:
-      "Diseñar un flujo de registro y consulta con roles, datos estructurados y resúmenes que faciliten la gestión.",
+      "Design a recording and querying flow with roles, structured data and summaries that facilitate management.",
     approach: [
-      "Identificación de roles y necesidades",
-      "Diseño de entidades y relaciones",
-      "Organización de registros y estados",
-      "Diseño de flujos de registro y consulta",
-      "Exploración de automatización y notificaciones",
+      "Identification of roles and needs",
+      "Design of entities and relationships",
+      "Organization of records and statuses",
+      "Design of recording and querying flows",
+      "Exploration of automation and notifications",
     ],
     tools: [
       "Excel VBA",
@@ -405,9 +442,9 @@ export const projects: Project[] = [
       "Web development",
     ],
     outcome:
-      "Proyecto personal/académico en evolución. Describe aquí la versión que sí está implementada y enlaza capturas o repositorio disponibles.",
+      "Personal/academic project in evolution.",
     learning:
-      "Aprendí a pensar en usuarios, estructura de datos, consistencia, automatización y cómo un sistema puede reducir tareas repetitivas.",
+      "I learned to think about users, data structure, consistency, automation and how a system can reduce repetitive tasks.",
     accent: "mint",
     links: [
       {
@@ -429,21 +466,21 @@ export const projects: Project[] = [
     slug: "garden",
     number: "06",
     title: "Smart Garden Cover",
-    subtitle: "Automatización para proteger un jardín",
+    subtitle: "Automation to protect a garden",
     category: ["Electronics", "Engineering"],
     year: "Academic project",
     status: "Prototype",
     description:
-      "Prototipo de una cubierta automatizada para proteger un jardín usando sensores y un sistema de control basado en condiciones ambientales.",
+      "Prototype of an automated cover to protect a garden using sensors and a control system based on environmental conditions.",
     problem:
-      "Las condiciones del clima pueden afectar un jardín y una cubierta manual requiere intervención constante.",
+      "Weather conditions can affect a garden and a manual cover requires constant intervention.",
     goal:
-      "Explorar una solución automatizada que responda a condiciones ambientales para proteger el espacio.",
+      "Explore an automated solution that responds to environmental conditions to protect the space.",
     approach: [
-      "Identificación del escenario",
-      "Diseño de lógica de control",
-      "Integración de sensores y actuadores",
-      "Prototipado y pruebas",
+      "Identification of the scenario",
+      "Control logic design",
+      "Integration of sensors and actuators",
+      "Prototyping and testing",
     ],
     tools: [
       "Arduino",
@@ -452,13 +489,13 @@ export const projects: Project[] = [
       "Prototyping",
     ],
     outcome:
-      "Prototipo de idea para exposición académica. Agrega fotos del prototipo real y detalles de componentes usados.",
+      "Prototype idea for an academic exhibition.",
     learning:
-      "Conecté programación con una aplicación física y comprendí mejor el papel de sensores, decisiones y automatización.",
+      "I connected programming with a physical application and better understood the role of sensors, decisions and automation.",
     accent: "sage",
     links: [
         {
-            label: "Ver repositorio en GitHub",
+            label: "View repository on GitHub",
             url: "https://github.com/acam2704/Maze-Python",
         },
     ],
@@ -469,21 +506,21 @@ export const projects: Project[] = [
     slug: "expo-tech",
     number: "07",
     title: "Expo Tech — Job Connection",
-    subtitle: "Tecnología para oportunidades de trabajo confiables",
+    subtitle: "Technology for reliable job opportunities",
     category: ["Web Development", "Social Impact"],
     year: "Academic project",
     status: "Concept / project",
     description:
-      "Propuesta de plataforma para conectar personas con oportunidades de trabajos informales de construcción y reparaciones, incorporando ideas para reducir riesgos de estafa.",
+      "Proposed platform to connect people with informal construction and repair job opportunities, incorporating ideas to reduce scam risks.",
     problem:
-      "Encontrar personas confiables para trabajos de construcción o reparación puede ser difícil y la información dispersa aumenta la incertidumbre.",
+      "Finding reliable people for construction or repair work can be difficult, and scattered information increases uncertainty.",
     goal:
-      "Diseñar una experiencia sencilla para publicar, encontrar y evaluar oportunidades y servicios.",
+      "Design a simple experience to publish, find and evaluate opportunities and services.",
     approach: [
-      "Identificación de usuarios y necesidades",
-      "Propuesta de flujo de búsqueda y publicación",
-      "Diseño de interfaz",
-      "Consideración de señales de confianza y prevención de estafas",
+      "Identification of users and needs",
+      "Search and publishing flow proposal",
+      "Interface design",
+      "Consideration of trust signals and scam prevention",
     ],
     tools: [
       "HTML",
@@ -492,13 +529,13 @@ export const projects: Project[] = [
       "UI design",
     ],
     outcome:
-      "Propuesta desarrollada para una actividad académica. Presenta pantallas, funcionalidades planificadas y lo que efectivamente construiste.",
+      "Proposal developed for an academic activity.",
     learning:
-      "Practiqué pensar desde las necesidades de usuarios, la claridad de la interfaz y el impacto de una solución digital.",
+      "I practiced thinking from users' needs, interface clarity and the impact of a digital solution.",
     accent: "olive",
     links: [
         {
-            label: "Ver repositorio en GitHub",
+            label: "View repository on GitHub",
             url: "https://github.com/acam2704/Projects",
         },
     ],

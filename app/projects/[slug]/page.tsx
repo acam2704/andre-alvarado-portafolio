@@ -105,11 +105,14 @@ export default async function ProjectPage({
                 <div className="project-evidence">
                   {p.evidence.map((e) => (
                     <article key={e.url} className="evidence-item">
-                      <h3>{e.title}</h3>
-                      <p>{e.description}</p>
-
                       {e.type === "image" && (
-                        <a href={e.url} target="_blank" rel="noopener noreferrer">
+                        <a
+                          className="evidence-thumb"
+                          href={e.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Abrir en grande: ${e.title}`}
+                        >
                           <img
                             src={e.url}
                             alt={e.title}
@@ -118,11 +121,16 @@ export default async function ProjectPage({
                         </a>
                       )}
 
-                      {e.type !== "image" && (
-                        <a href={e.url} target="_blank" rel="noopener noreferrer">
-                          View evidence <ArrowUpRight size={14} />
-                        </a>
-                      )}
+                      <div className="evidence-caption">
+                        <h3>{e.title}</h3>
+                        <p>{e.description}</p>
+
+                        {e.type !== "image" && (
+                          <a href={e.url} target="_blank" rel="noopener noreferrer">
+                            View evidence <ArrowUpRight size={14} />
+                          </a>
+                        )}
+                      </div>
                     </article>
                   ))}
                 </div>

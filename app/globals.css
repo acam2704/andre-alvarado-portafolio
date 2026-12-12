@@ -289,12 +289,27 @@
 @media(prefers-reduced-motion:reduce){.home-modal{animation:none}}
 @media(max-width:650px){.learning-axis{min-width:620px}.learning-track{min-width:620px}.home-prompts{grid-template-columns:1fr}.home-puzzle{padding:20px}.home-puzzle h3,.home-studio h3{font-size:28px}}
 
-/* Evidencias de proyectos */
-.project-evidence{display:grid;gap:18px}
-.evidence-item h3{font-size:14px;margin-bottom:4px}
-.evidence-item a{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--green)}
-.evidence-image{display:block;width:100%;height:auto;margin-top:10px;border-radius:10px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
-.evidence-image:hover{transform:scale(1.015);box-shadow:0 18px 38px #263c2d1f}
+/* Evidencias de proyectos: mosaico compacto agrupado */
+.project-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.evidence-item{margin:0}
+.evidence-item .evidence-thumb{display:block;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.evidence-image{display:block;width:100%;height:128px;object-fit:cover;transition:transform .35s ease}
+.evidence-item .evidence-thumb:hover .evidence-image{transform:scale(1.04)}
+.evidence-caption{padding:8px 2px 0}
+.evidence-item h3{font-size:12px;line-height:1.35;margin:0 0 3px;color:var(--forest)}
+.evidence-caption p{font-size:10.5px;line-height:1.45;margin:0;color:var(--muted)}
+.evidence-caption a{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--green)}
+@media(max-width:900px){.project-evidence{grid-template-columns:repeat(2,minmax(0,1fr))}.evidence-image{height:150px}}
+@media(max-width:560px){.project-evidence{grid-template-columns:1fr}.evidence-image{height:180px}}
+
+/* Encabezado de proyecto compacto */
+.project-detail{padding-top:38px}
+.back-link{margin-bottom:20px}
+.detail-hero{padding:30px 34px}
+.detail-hero h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:10px 0 8px}
+.detail-hero p{font-size:14.5px}
+.detail-hero .detail-meta{margin-top:16px}
+.detail-grid{margin-top:34px}
 .detail-hero,.detail-side{animation:rise .7s ease both}
 
 @media(max-width:1100px){.navlinks,.nav-cta{display:none}.menu-btn{display:block}.mobile-menu{display:flex;flex-direction:column;position:fixed;top:76px;left:0;right:0;max-height:calc(100dvh - 76px);overflow:auto;background:var(--paper);z-index:19;padding:10px 20px 20px;border-bottom:1px solid var(--line);animation:fade .25s}.mobile-menu a{display:flex;align-items:center;gap:14px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13px}}
