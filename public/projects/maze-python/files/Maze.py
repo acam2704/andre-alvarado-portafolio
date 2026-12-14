@@ -1598,7 +1598,7 @@ class GameScreenManager(LoggerMixin):
         self.current_state = 'MENU'
         self.maze_screen = maze(
             '', '',
-            20, 20,
+            12, 12,
             61, 35,
             'JUGANDO'
         )

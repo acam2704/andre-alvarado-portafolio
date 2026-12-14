@@ -1,8 +1,9 @@
 
 import { projects } from "@/data/projects";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 
 export function generateStaticParams() {
   return projects.map((p) => ({
@@ -66,6 +67,22 @@ export default async function ProjectPage({
           </div>
         </div>
 
+        {p.slug === "maze" && (
+          <section className="maze-launcher" aria-label="Maze jugable en la web">
+            <div>
+              <h3>Playable version — run the pygame Maze right here</h3>
+              <p>
+                The original Python/pygame window ported to the browser: choose difficulty and
+                generator (Prim or Backtracker), move with WASD or arrows, ask for the BFS/DFS
+                solution, or let the Q-learning bot try.
+              </p>
+            </div>
+            <Link className="btn-primary maze-run-btn" href="/projects/maze/play">
+              <Play size={16} /> Run the Maze (pygame window)
+            </Link>
+          </section>
+        )}
+
         <div className="detail-grid">
           <div className="detail-content">
             <section>
@@ -113,9 +130,12 @@ export default async function ProjectPage({
                           rel="noopener noreferrer"
                           aria-label={`Abrir en grande: ${e.title}`}
                         >
-                          <img
+                          <Image
                             src={e.url}
                             alt={e.title}
+                            width={800}
+                            height={500}
+                            sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
                             className="evidence-image"
                           />
                         </a>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beyond the code - memories mosaic</title>
+<script src="./vendor/open-from-disk.js" data-key="dba794a9-4cf8-4610-ae0d-8aad3fae8978" data-page="Mosaic.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#f7f8f5}
+a{color:#68736b}a:hover{color:#304d38}
+@keyframes blink{50%{opacity:0}}
+.caret{animation:blink .9s step-end infinite}
+
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:120px;gap:14px}
+.g-hob{grid-column:1/3;grid-row:1/4}
+.g-b1{grid-column:3;grid-row:1}
+.g-int{grid-column:4;grid-row:1/3}
+.g-pet{grid-column:3;grid-row:2/4}
+.g-b2{grid-column:4;grid-row:3}
+.g-tas{grid-column:1;grid-row:4/6}
+.g-spo{grid-column:2/4;grid-row:4/6}
+.g-b3{grid-column:4;grid-row:4}
+.g-b4{grid-column:4;grid-row:5}
+.g-pla{grid-column:1/4;grid-row:6}
+.g-b5{grid-column:4;grid-row:6}
+
+.mem{position:relative;display:block;overflow:hidden;border-radius:18px;background:#f9faf8;border:1px solid #dce2da;text-decoration:none;transition:box-shadow .4s}
+.mem-img{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;border-radius:0;filter:blur(9px) saturate(.75);transform:scale(1.15);transition:filter .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),top .6s,left .6s,right .6s,bottom .6s,border-radius .6s}
+.mem-img svg{display:block;width:100%;height:100%}
+.mem:hover,.mem:focus-visible{box-shadow:0 18px 38px #263c2d1f;outline:none}
+.mem:hover .mem-img,.mem:focus-visible .mem-img{filter:none;transform:scale(1);top:14px;left:14px;right:14px;bottom:14px;border-radius:12px}
+.mem-chip{position:absolute;left:26px;bottom:26px;display:flex;align-items:center;gap:10px;background:#f7f8f5;color:#304d38;font-size:12px;font-weight:700;padding:8px 14px;border-radius:50px;box-shadow:0 8px 20px #263c2d25;opacity:0;transform:translateY(8px);transition:opacity .45s ease .1s,transform .45s ease .1s}
+.mem-chip i{font-style:normal;font-size:9px;letter-spacing:.14em;color:#557658}
+.mem:hover .mem-chip,.mem:focus-visible .mem-chip{opacity:1;transform:translateY(0)}
+
+.blk{border-radius:18px;overflow:hidden;transition:transform .3s}
+.blk:hover{transform:translateY(-3px)}
+.blk svg{display:block;width:100%;height:100%}
+
+@media(max-width:760px){
+.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+.mosaic>*{grid-column:auto!important;grid-row:auto!important;min-height:190px}
+.mosaic>.blk{min-height:70px}
+}
+@media(prefers-reduced-motion:reduce){.mem-img,.mem-chip,.blk{transition:none}}
+</style>
+</helmet>
+<div style="background:#f7f8f5;color:#202923;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65">
+
+  <header style="height:76px;box-sizing:border-box;padding:0 max(24px, calc((100% - 1160px) / 2));display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #dce2da;background:#f7f8f5">
+    <span style="font-size:13px;font-weight:800;letter-spacing:.12em;white-space:nowrap">A<span style="color:#557658">.</span> ALVARADO</span>
+    <nav style="display:flex;gap:22px;font-size:12px;color:#68736b;white-space:nowrap">
+      <a href="#" style="text-decoration:none">About</a>
+      <a href="#" style="text-decoration:none">Learning</a>
+      <a href="#" style="text-decoration:none">Community</a>
+      <a href="Mosaic.dc.html" style="text-decoration:none;color:#304d38;border-bottom:1px solid #557658;padding-bottom:2px">Beyond</a>
+      <a href="#" style="text-decoration:none">Insights</a>
+      <a href="#" style="text-decoration:none">Projects</a>
+      <a href="#" style="text-decoration:none">Skills</a>
+      <a href="#" style="text-decoration:none">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="display:flex;padding:3px;border:1px solid #93ab91;border-radius:99px;font-size:10px;font-weight:700">
+        <span style="width:30px;line-height:24px;text-align:center;border-radius:99px;background:#304d38;color:#fff">EN</span>
+        <span style="width:30px;line-height:24px;text-align:center;color:#304d38">ES</span>
+      </div>
+      <a href="#" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#304d38;border:1px solid #93ab91;padding:9px 14px;border-radius:99px;text-decoration:none;white-space:nowrap">Let’s connect
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+      </a>
+    </div>
+  </header>
+
+  <section style="padding:90px 0 90px">
+    <div style="max-width:1160px;width:calc(100% - 48px);margin:0 auto">
+
+      <div style="margin-bottom:40px">
+        <p style="margin:0;font-size:10px;letter-spacing:.16em;font-weight:700;color:#557658">05 / BEYOND THE CODE<span class="caret">|</span></p>
+        <h2 style="margin:18px 0 0;font-size:62px;line-height:1.08;letter-spacing:-.055em;font-weight:600">Memories,<br><em style="font-family:Georgia,serif;font-weight:400;color:#557658">in focus.</em></h2>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:18px;font-size:9px;letter-spacing:.14em;color:#5f6b62">
+        <span>SIX CORNERS OF WHO I AM</span>
+        <span>HOVER A MEMORY TO BRING IT INTO FOCUS</span>
+      </div>
+
+      <div class="mosaic">
+
+        <!-- HOBBIES -->
+        <a class="mem g-hob" href="Hobbies.dc.html" aria-label="Hobbies">
+          <div class="mem-img">
+            <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="400" fill="#dce7dd"></rect>
+              <circle cx="120" cy="110" r="95" fill="#93ab91"></circle>
+              <rect x="250" y="40" width="210" height="165" rx="26" fill="#557658"></rect>
+              <circle cx="480" cy="300" r="115" fill="#c9d6c8"></circle>
+              <rect x="50" y="235" width="230" height="115" rx="22" fill="#304d38"></rect>
+              <path d="M300 350 L420 225 L545 350z" fill="#e8e9df"></path>
+              <circle cx="360" cy="122" r="26" fill="#e8ece6"></circle>
+              <circle cx="150" cy="292" r="16" fill="#93ab91"></circle>
+              <rect x="500" y="60" width="60" height="60" rx="14" fill="#f7f8f5"></rect>
+            </svg>
+          </div>
+          <span class="mem-chip"><i>01</i>Hobbies</span>
+        </a>
+
+        <div class="blk g-b1" style="background:#c9d6c8">
+          <svg viewBox="0 0 280 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#557658" stroke-opacity=".55" stroke-width="1.4"><circle cx="140" cy="60" r="22"></circle><circle cx="140" cy="60" r="42"></circle><circle cx="140" cy="60" r="62"></circle></g><circle cx="140" cy="60" r="7" fill="#304d38"></circle></svg>
+        </div>
+
+        <!-- INTERESTS & PASSIONS -->
+        <a class="mem g-int" href="#" aria-label="Interests and passions">
+          <div class="mem-img">
+            <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="300" fill="#304d38"></rect>
+              <circle cx="150" cy="150" r="112" fill="none" stroke="#557658" stroke-width="2"></circle>
+              <g stroke="#93ab91" stroke-opacity=".7" stroke-width="2" fill="none"><path d="M60 70 L150 40 L240 110 L300 60"></path><path d="M240 110 L210 200 L120 170 L60 70"></path><path d="M120 170 L90 240 L200 270 L210 200"></path></g>
+              <g fill="#93ab91" fill-opacity=".35"><circle cx="60" cy="70" r="18"></circle><circle cx="150" cy="40" r="16"></circle><circle cx="240" cy="110" r="18"></circle><circle cx="210" cy="200" r="16"></circle><circle cx="120" cy="170" r="16"></circle><circle cx="90" cy="240" r="14"></circle><circle cx="200" cy="270" r="14"></circle></g>
+              <g fill="#e8ece6"><circle cx="60" cy="70" r="6"></circle><circle cx="150" cy="40" r="5"></circle><circle cx="240" cy="110" r="6"></circle><circle cx="210" cy="200" r="5"></circle><circle cx="120" cy="170" r="5"></circle><circle cx="90" cy="240" r="4"></circle><circle cx="200" cy="270" r="4"></circle></g>
+            </svg>
+          </div>
+          <span class="mem-chip"><i>02</i>Interests &amp; passions</span>
+        </a>
+
+        <!-- PETS -->
+        <a class="mem g-pet" href="Pets.dc.html" aria-label="Pets">
+          <div class="mem-img">
+            <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="300" fill="#e8e9df"></rect>
+              <circle cx="150" cy="150" r="125" fill="#c9d6c8"></circle>
+              <ellipse cx="150" cy="195" rx="64" ry="52" fill="#557658"></ellipse>
+              <ellipse cx="72" cy="128" rx="22" ry="30" fill="#304d38" transform="rotate(-20 72 128)"></ellipse>
+              <ellipse cx="120" cy="82" rx="24" ry="32" fill="#304d38" transform="rotate(-8 120 82)"></ellipse>
+              <ellipse cx="182" cy="82" rx="24" ry="32" fill="#304d38" transform="rotate(8 182 82)"></ellipse>
+              <ellipse cx="230" cy="128" rx="22" ry="30" fill="#304d38" transform="rotate(20 230 128)"></ellipse>
+            </svg>
+          </div>
+          <span class="mem-chip"><i>03</i>Pets</span>
+        </a>
+
+        <div class="blk g-b2" style="background:#93ab91">
+          <svg viewBox="0 0 280 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#f7f8f5" fill-opacity=".7"><circle cx="40" cy="30" r="4"></circle><circle cx="80" cy="30" r="4"></circle><circle cx="120" cy="30" r="4"></circle><circle cx="160" cy="30" r="4"></circle><circle cx="200" cy="30" r="4"></circle><circle cx="240" cy="30" r="4"></circle><circle cx="40" cy="60" r="4"></circle><circle cx="80" cy="60" r="4"></circle><circle cx="120" cy="60" r="4"></circle><circle cx="160" cy="60" r="4"></circle><circle cx="200" cy="60" r="4"></circle><circle cx="240" cy="60" r="4"></circle><circle cx="40" cy="90" r="4"></circle><circle cx="80" cy="90" r="4"></circle><circle cx="120" cy="90" r="4"></circle><circle cx="160" cy="90" r="4"></circle><circle cx="200" cy="90" r="4"></circle><circle cx="240" cy="90" r="4"></circle></g></svg>
+        </div>
+
+        <!-- TASTES & PREFERENCES -->
+        <a class="mem g-tas" href="#" aria-label="Tastes and preferences">
+          <div class="mem-img">
+            <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="300" fill="#e1ece7"></rect>
+              <circle cx="110" cy="125" r="92" fill="#304d38"></circle>
+              <circle cx="110" cy="125" r="64" fill="none" stroke="#557658" stroke-width="3"></circle>
+              <circle cx="110" cy="125" r="42" fill="none" stroke="#557658" stroke-width="2"></circle>
+              <circle cx="110" cy="125" r="26" fill="#c9d6c8"></circle>
+              <circle cx="110" cy="125" r="6" fill="#304d38"></circle>
+              <rect x="170" y="175" width="100" height="84" rx="16" fill="#ffffff"></rect>
+              <path d="M270 193 a22 22 0 0 1 0 44" fill="none" stroke="#ffffff" stroke-width="10"></path>
+              <rect x="170" y="175" width="100" height="26" rx="12" fill="#93ab91"></rect>
+              <path d="M200 160 q-10-14 0-26 M230 160 q-10-14 0-26" fill="none" stroke="#93ab91" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span class="mem-chip"><i>04</i>Tastes &amp; preferences</span>
+        </a>
+
+        <!-- FAVORITE SPORT -->
+        <a class="mem g-spo" href="#" aria-label="Favorite sport">
+          <div class="mem-img">
+            <svg viewBox="0 0 600 266" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="266" fill="#557658"></rect>
+              <rect x="0" y="0" width="100" height="266" fill="#4d6e50"></rect><rect x="200" y="0" width="100" height="266" fill="#4d6e50"></rect><rect x="400" y="0" width="100" height="266" fill="#4d6e50"></rect>
+              <g fill="none" stroke="#e8ece6" stroke-opacity=".85" stroke-width="3"><rect x="30" y="26" width="540" height="214" rx="4"></rect><path d="M300 26 V240"></path><circle cx="300" cy="133" r="48"></circle><rect x="30" y="85" width="70" height="96"></rect><rect x="500" y="85" width="70" height="96"></rect></g>
+              <circle cx="410" cy="170" r="28" fill="#f7f8f5"></circle>
+              <path d="M410 152 l14 10 -5 17 h-18 l-5-17z" fill="#304d38"></path>
+            </svg>
+          </div>
+          <span class="mem-chip"><i>05</i>Favorite sport</span>
+        </a>
+
+        <div class="blk g-b3" style="background:#dfe9dd">
+          <svg viewBox="0 0 280 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M280 0 V120 H160 a120 120 0 0 1 120 -120z" fill="#93ab91" fill-opacity=".7"></path><path d="M280 0 V70 H210 a70 70 0 0 1 70 -70z" fill="#557658"></path></svg>
+        </div>
+
+        <div class="blk g-b4" style="background:#304d38">
+          <svg viewBox="0 0 280 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#9ab39a" stroke-width="3" stroke-linecap="round"><path d="M140 30 V90"></path><path d="M114 45 L166 75"></path><path d="M114 75 L166 45"></path></g></svg>
+        </div>
+
+        <!-- PLANS & VISION -->
+        <a class="mem g-pla" href="#" aria-label="Plans and future vision">
+          <div class="mem-img">
+            <svg viewBox="0 0 900 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="900" height="125" fill="#e1ece7"></rect>
+              <circle cx="690" cy="62" r="42" fill="#c9d6c8"></circle>
+              <circle cx="690" cy="62" r="64" fill="none" stroke="#93ab91" stroke-opacity=".6" stroke-width="2"></circle>
+              <path d="M0 95 C120 60 220 70 330 88 S560 70 680 95 S820 80 900 92 V125 H0z" fill="#93ab91"></path>
+              <path d="M0 112 C140 92 260 104 400 110 S700 96 900 108 V125 H0z" fill="#304d38"></path>
+              <path d="M30 104 C180 86 300 96 430 90 S600 80 650 70" fill="none" stroke="#f7f8f5" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span class="mem-chip"><i>06</i>Plans &amp; future vision</span>
+        </a>
+
+        <div class="blk g-b5" style="background:#e4ece2">
+          <svg viewBox="0 0 280 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#c9d6c8" stroke-width="10"><path d="M-20 140 L100 -20"></path><path d="M30 140 L150 -20"></path><path d="M80 140 L200 -20"></path><path d="M130 140 L250 -20"></path><path d="M180 140 L300 -20"></path></g></svg>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer style="max-width:1160px;width:calc(100% - 48px);margin:0 auto;padding:24px 0 34px;border-top:1px solid #dce2da;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap">
+    <span style="font-size:13px;font-weight:800;letter-spacing:.12em">A<span style="color:#557658">.</span> ALVARADO</span>
+    <p style="margin:0;font-family:Georgia,serif;font-style:italic;color:#557658;font-size:12px">Always learning. Always questioning. Always building.</p>
+    <span style="font-size:9px;color:#5f6b62;letter-spacing:.1em">© 2026</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

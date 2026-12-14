@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -15,7 +14,6 @@ import {
   ArrowDown,
   Code2,
   Brain,
-  ChartNoAxesCombined,
   Users,
   ChevronRight,
   ExternalLink,
@@ -42,7 +40,7 @@ const categories = [
 ];
 
 const projectCovers: Record<string, string> = {
-  maze: "/projects/maze%20python/images/maze-menu.png",
+  maze: "/projects/maze-python/images/maze-menu.png",
   garden: "/projects/covers/garden.svg",
   "expo-tech": "/projects/covers/expo-tech.svg",
 };
@@ -372,26 +370,7 @@ export default function Home() {
   const [openSkill, setOpenSkill] = useState("Data & AI");
   const [selectedLearning, setSelectedLearning] = useState("coar");
   const [menu, setMenu] = useState(false);
-  const [homeUnlocked, setHomeUnlocked] = useState(false);
-  const [homeOpen, setHomeOpen] = useState(false);
   const [openPanel, setOpenPanel] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!homeOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setHomeOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [homeOpen]);
-  const [puzzleStep, setPuzzleStep] = useState(0);
-  const [puzzleYearOrder, setPuzzleYearOrder] = useState<string[]>([]);
-  const [homeAnswers, setHomeAnswers] = useState<Record<string, string>>({});
 
   const shown = useMemo(
     () =>
@@ -416,7 +395,6 @@ export default function Home() {
     ["Music", "music"],
     ["Learning", "learning"],
     ["Community", "community"],
-    ["Insights", "insights"],
     ["Projects", "projects"],
     ["Skills", "skills"],
     ["Contact", "contact"],
@@ -582,11 +560,6 @@ export default function Home() {
           >
             <span>AA</span>
             <small>IDEAS IN MOTION</small>
-          </a>
-
-          <a href="#insights" className="node node-data">
-            <ChartNoAxesCombined />
-            <span>INSIGHTS</span>
           </a>
 
           <a href="#projects" className="node node-code">
@@ -911,86 +884,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* INSIGHTS */}
-
-      <section className="section wrap insights-section" id="insights">
-        <div className="section-head insights-heading" data-reveal>
-          <p className="eyebrow">DATA & RESEARCH / EL SALVADOR</p>
-
-          <div className="insights-heading-row">
-            <h2>
-              One question.
-              <br />
-              <em>Several data lenses.</em>
-            </h2>
-            <p className="section-note">
-              A research spotlight on how data can make access and place
-              easier to understand.
-            </p>
-          </div>
-        </div>
-
-        <div className="about-grid insights-feature" data-reveal="from-left">
-          <div className="insights-feature-copy">
-            <span className="insights-index">RESEARCH SPOTLIGHT / 01</span>
-            <h3>How does ATM availability relate to people and place?</h3>
-            <p>
-              Hotspots Comerciales explores ATM distribution alongside
-              population, rurality and other territorial factors across
-              El Salvador.
-            </p>
-
-            <div className="insights-tags" aria-label="Research lenses">
-              <span>ATM distribution</span>
-              <span>Population</span>
-              <span>Territory</span>
-            </div>
-
-            <Link className="insights-link" href="/projects/hotspots">
-              Explore Hotspots Comerciales <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
-          <div
-            className="insights-visual"
-            role="img"
-            aria-label="Exploratory analysis connecting ATM distribution, population and territory to a question about access."
-          >
-            <div className="insights-visual-topline">
-              <span>ANALYSIS LENSES</span>
-              <span>EXPLORATORY WORK</span>
-            </div>
-
-            <div className="insights-lens-diagram">
-              <span className="insights-orbit insights-orbit-outer" />
-              <span className="insights-orbit insights-orbit-inner" />
-              <div className="insights-lens insights-lens-territory">
-                <span>01</span>
-                <strong>Territory</strong>
-              </div>
-              <div className="insights-lens insights-lens-population">
-                <span>02</span>
-                <strong>Population</strong>
-              </div>
-              <div className="insights-lens insights-lens-services">
-                <span>03</span>
-                <strong>ATM access</strong>
-              </div>
-              <div className="insights-lens-core">
-                <ChartNoAxesCombined size={25} aria-hidden="true" />
-                <strong>ACCESS</strong>
-                <span>the question</span>
-              </div>
-            </div>
-
-            <div className="insights-visual-footer">
-              <span>HOTSPOTS COMERCIALES</span>
-              <span>EL SALVADOR · 2026</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* COMMUNITY */}
 
       <section className="section section-soft community-section" id="community">
@@ -1112,7 +1005,7 @@ export default function Home() {
                   onClick={() => setSelectedLearning(item.id)}
                   style={{
                     left: `${item.axisPosition}%`,
-                    top: `${item.lane * 56}px`,
+                    top: `${item.lane * 44}px`,
                     ...(item.kind === "bar" ? { width: `${item.axisWidth ?? 18}%` } : {}),
                   }}
                 >
@@ -1322,133 +1215,12 @@ export default function Home() {
           </article>
 
           <div className="home-access">
-            <button
-              type="button"
-              className="home-open-btn"
-              onClick={() => setHomeOpen(true)}
-              aria-haspopup="dialog"
-            >
+            <Link href="/beyond" className="home-open-btn">
               Desde casa <ArrowUpRight size={15} />
-            </button>
+            </Link>
           </div>
 
-          {homeOpen &&
-            createPortal(
-              <div className="home-modal-overlay" onClick={() => setHomeOpen(false)}>
-              <div
-                className="home-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="home-modal-title"
-                onClick={(event) => event.stopPropagation()}
-              >
-                <div className="home-modal-header">
-                  <h2 id="home-modal-title">Desde casa</h2>
-                  <button
-                    type="button"
-                    className="home-modal-close"
-                    onClick={() => setHomeOpen(false)}
-                    aria-label="Cerrar ventana"
-                    autoFocus
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-                <div className="home-portal">
-                  {!homeUnlocked ? (
-                    <div className="home-puzzle">
-                      <span className="eyebrow">EASTER EGG / DESDE CASA</span>
-                      <h3>Encuentra la puerta</h3>
-                      {puzzleStep === 0 ? (
-                        <>
-                          <p className="learning-description">No tiene llaves ni bisagras, pero guarda todo lo que todavía no se ha convertido en código.</p>
-                          <div className="puzzle-answer">
-                            <input
-                              aria-label="Respuesta del acertijo"
-                              placeholder="Escribe una palabra..."
-                              onKeyDown={(event) => {
-                                if (event.key === "Enter") {
-                                  const answer = (event.currentTarget.value ?? "").trim().toLowerCase();
-                                  if (["idea", "imaginacion", "imaginación", "proyecto"].includes(answer)) setPuzzleStep(1);
-                                }
-                              }}
-                            />
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <p className="learning-description">Ordena los años por los que hemos pasado juntos.</p>
-                          <div className="year-puzzle" aria-label="Puzzle de años">
-                            {["2024", "2025", "2026"].map((year) => (
-                              <button
-                                type="button"
-                                key={year}
-                                onClick={() => {
-                                  if (puzzleYearOrder.length < 3) {
-                                    const next = [...puzzleYearOrder, year];
-                                    setPuzzleYearOrder(next);
-                                    if (next.join("-") === "2024-2025-2026") setPuzzleStep(2);
-                                  }
-                                }}
-                              >
-                                {year}
-                              </button>
-                            ))}
-                          </div>
-                          <div className="year-puzzle-result">{puzzleYearOrder.join(" · ") || "Elige el recorrido"}</div>
-                          {puzzleYearOrder.length > 0 && (
-                            <button type="button" className="puzzle-reset" onClick={() => setPuzzleYearOrder([])}>Reiniciar</button>
-                          )}
-                        </>
-                      )}
-                      {puzzleStep === 2 && (
-                        <button type="button" className="puzzle-unlock" onClick={() => setHomeUnlocked(true)}>Abrir “Desde casa”</button>
-                      )}
-                      <button
-                        type="button"
-                        className="puzzle-skip"
-                        onClick={() => { setHomeUnlocked(true); setPuzzleStep(2); }}
-                      >
-                        Saltar puzzle y entrar
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="home-studio">
-                      <span className="eyebrow">ÁREA CREATIVA / DESDE CASA</span>
-                      <h3>Lo que me forma fuera de la línea</h3>
-                      <p className="learning-description">Completa esta galería de recuerdos. Cada respuesta aparece como una pieza de la historia.</p>
-                      <div className="home-prompts">
-                        {[
-                          ["Mascotas", "Quienes han compartido mi casa y cómo han cambiado mi vida."],
-                          ["Experiencias", "Momentos cotidianos que me han marcado."],
-                          ["Reflexiones", "Ideas que vuelven una y otra vez."],
-                          ["Proyectos personales", "Lo que estoy creando sin presión externa."],
-                          ["Personas", "Alguien que me haya enseñado algo importante."],
-                          ["Películas", "Una película que me quedó en la cabeza."],
-                          ["Libros", "Libros, ideas o autores que quiero recordar."],
-                        ].map(([label, prompt], index) => (
-                          <label className="home-prompt" key={label} style={{ "--prompt-delay": `${index * 45}ms` } as React.CSSProperties}>
-                            <span>{String(index + 1).padStart(2, "0")} / {label}</span>
-                            <textarea
-                              rows={3}
-                              placeholder={prompt}
-                              value={homeAnswers[label] ?? ""}
-                              onChange={(event) => setHomeAnswers((current) => ({ ...current, [label]: event.target.value }))}
-                            />
-                          </label>
-                        ))}
-                      </div>
-                      <div className="home-progress">
-                        <span>{Object.values(homeAnswers).filter((answer) => answer.trim()).length} / 7 piezas</span>
-                        <div><i style={{ width: `${(Object.values(homeAnswers).filter((answer) => answer.trim()).length / 7) * 100}%` }} /></div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              </div>,
-              document.body,
-            )}
+
         </div>
       </section>
 
